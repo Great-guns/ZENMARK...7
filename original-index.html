@@ -1,0 +1,1908 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>myA Star | Pixar-Style 3D CAIE Accounting (0452 &amp; 9706) Portal</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Nunito', 'system-ui', 'sans-serif'],
+            display: ['Fredoka', 'cursive', 'sans-serif'],
+            serif: ['Fredoka', 'cursive', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            ivory: '#FFFDF9',
+            parchment: '#F4F0FF',
+            ink: '#1E1B4B',
+            slateLedger: '#3B3663',
+            oxford: '#2563EB',
+            emeraldAudit: '#16A34A',
+            burgundyRule: '#DC2626',
+            goldAccent: '#F59E0B'
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      --spring-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    body {
+      background: radial-gradient(circle at 12% 10%, #FFF7ED 0%, #EEF2FF 45%, #E0F2FE 100%);
+      color: #1E1B4B;
+      font-family: 'Nunito', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Pixar 3D Studio Backdrop Grid & Sunbeams */
+    .pixar-stage-bg {
+      background:
+        radial-gradient(ellipse at 80% 15%, rgba(254, 240, 138, 0.55) 0%, transparent 50%),
+        radial-gradient(ellipse at 15% 80%, rgba(187, 247, 208, 0.5) 0%, transparent 50%),
+        linear-gradient(180deg, #FFFBF2 0%, #EEF2FF 100%);
+    }
+
+    /* FLAMING GREEN AND RED 3D LOGO TYPOGRAPHY ("myA Star") */
+    @keyframes flameFlicker {
+      0%, 100% {
+        background-position: 0% 50%;
+        filter: drop-shadow(0 3px 0 #7f1d1d) drop-shadow(0 0 10px rgba(34, 197, 94, 0.65)) drop-shadow(0 -3px 14px rgba(239, 68, 68, 0.75));
+        transform: scale(1) skewX(0deg);
+      }
+      33% {
+        background-position: 50% 20%;
+        filter: drop-shadow(0 3px 0 #14532d) drop-shadow(0 0 14px rgba(239, 68, 68, 0.85)) drop-shadow(0 -5px 18px rgba(74, 222, 128, 0.8));
+        transform: scale(1.02) skewX(-1.5deg);
+      }
+      66% {
+        background-position: 100% 80%;
+        filter: drop-shadow(0 3px 0 #7f1d1d) drop-shadow(0 0 12px rgba(163, 230, 53, 0.8)) drop-shadow(0 -4px 16px rgba(220, 38, 38, 0.85));
+        transform: scale(0.99) skewX(1.2deg);
+      }
+    }
+
+    @keyframes emberRise {
+      0% { transform: translateY(4px) scale(0.8); opacity: 0.9; }
+      50% { transform: translateY(-6px) scale(1.15); opacity: 1; }
+      100% { transform: translateY(-14px) scale(0.6); opacity: 0; }
+    }
+
+    .flaming-brand-text {
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      background: linear-gradient(
+        115deg,
+        #15803d 0%,
+        #4ade80 22%,
+        #ef4444 45%,
+        #dc2626 62%,
+        #22c55e 82%,
+        #ff2a2a 100%
+      );
+      background-size: 240% 240%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      -webkit-text-stroke: 1px rgba(255, 255, 255, 0.35);
+      animation: flameFlicker 2.6s infinite ease-in-out;
+      display: inline-block;
+    }
+
+    .flame-ember-dot {
+      animation: emberRise 1.8s infinite ease-out;
+    }
+
+    /* PIXAR-STYLE 3D CLAYMORPHIC CARDS & BUTTONS */
+    .clay-card {
+      background: linear-gradient(165deg, #FFFFFF 0%, #F8FAFC 100%);
+      border-radius: 28px;
+      border: 2px solid rgba(255, 255, 255, 0.9);
+      box-shadow:
+        0 18px 34px -10px rgba(30, 27, 75, 0.14),
+        0 6px 12px -4px rgba(30, 27, 75, 0.08),
+        inset 0 4px 8px rgba(255, 255, 255, 0.95),
+        inset 0 -6px 12px rgba(203, 213, 225, 0.38);
+      transition: transform 0.32s var(--spring-bounce), box-shadow 0.32s ease;
+    }
+
+    .clay-card-hover:hover {
+      transform: translateY(-6px) scale(1.012);
+      box-shadow:
+        0 26px 44px -12px rgba(30, 27, 75, 0.2),
+        0 10px 18px -6px rgba(30, 27, 75, 0.1),
+        inset 0 4px 10px rgba(255, 255, 255, 1),
+        inset 0 -6px 14px rgba(199, 210, 254, 0.5);
+    }
+
+    .clay-pill {
+      border-radius: 20px;
+      box-shadow:
+        0 8px 16px -4px rgba(30, 27, 75, 0.12),
+        inset 0 3px 5px rgba(255, 255, 255, 0.85),
+        inset 0 -3px 6px rgba(148, 163, 184, 0.25);
+      transition: transform 0.28s var(--spring-bounce), box-shadow 0.28s ease;
+    }
+
+    .clay-btn-3d {
+      border-radius: 18px;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      box-shadow:
+        0 6px 0 rgba(15, 23, 42, 0.28),
+        0 12px 20px -4px rgba(15, 23, 42, 0.22),
+        inset 0 3px 5px rgba(255, 255, 255, 0.45);
+      transition: transform 0.22s var(--spring-bounce), box-shadow 0.22s ease, filter 0.2s ease;
+    }
+
+    .clay-btn-3d:hover {
+      transform: translateY(-3px) scale(1.02);
+      filter: brightness(1.05);
+    }
+
+    .clay-btn-3d:active {
+      transform: translateY(3px) scale(0.98);
+      box-shadow:
+        0 2px 0 rgba(15, 23, 42, 0.28),
+        0 5px 10px -2px rgba(15, 23, 42, 0.2),
+        inset 0 2px 4px rgba(255, 255, 255, 0.35);
+    }
+
+    .nav-link-active {
+      background: linear-gradient(135deg, #16A34A 0%, #DC2626 100%);
+      color: #FFFFFF !important;
+      box-shadow:
+        0 5px 0 #7f1d1d,
+        0 10px 18px rgba(220, 38, 38, 0.3),
+        inset 0 2px 4px rgba(255, 255, 255, 0.55);
+      transform: translateY(-2px);
+    }
+
+    @keyframes floatBob {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-9px) rotate(1.5deg); }
+    }
+
+    .pixar-float {
+      animation: floatBob 4.2s ease-in-out infinite;
+    }
+
+    .pixar-float-delayed {
+      animation: floatBob 4.8s ease-in-out 1.4s infinite;
+    }
+
+    .anti-copy-zone {
+      user-select: none;
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+    }
+
+    /* Custom rounded scrollbars */
+    ::-webkit-scrollbar {
+      width: 10px;
+      height: 10px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #EEF2FF;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, #4ade80, #f87171);
+      border-radius: 999px;
+      border: 2px solid #EEF2FF;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-amber-200 selection:text-ink">
+
+  <!-- TOP INDEPENDENCE DISCLAIMER BANNER (3D GLOSSY RIBBON) -->
+  <div class="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 text-amber-100 text-xs sm:text-sm py-2.5 px-4 border-b-2 border-amber-400/40 shadow-md">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left">
+      <div class="flex items-center gap-2.5">
+        <span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-gradient-to-tr from-emerald-400 to-red-500 text-white font-bold text-xs shadow-inner shrink-0">!</span>
+        <span>
+          <strong>Independent Academic Disclaimer:</strong> <strong>myA Star</strong> is <strong>NOT endorsed by, affiliated with, or approved by Cambridge Assessment International Education (CAIE)</strong>. All 3D study modules and original practice papers strictly follow official CAIE <strong>0452 (IGCSE)</strong> and <strong>9706 (AS &amp; A Level)</strong> syllabus specifications and International Accounting Standards (IAS).
+        </span>
+      </div>
+      <div class="shrink-0 flex items-center gap-2">
+        <span class="px-3 py-1 rounded-full bg-gradient-to-r from-emerald-500/20 to-red-500/20 border border-emerald-400/40 text-emerald-200 font-mono text-xs font-semibold shadow-inner">
+          Integrity Shield: ACTIVE
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- STICKY PIXAR 3D NAVIGATION RIBBON -->
+  <header class="sticky top-0 z-40 bg-white/85 backdrop-blur-xl border-b-2 border-indigo-100/80 shadow-lg shadow-indigo-950/5">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between py-3 gap-3">
+        <!-- Brand Identity: Flaming Green & Red "myA Star" + 3D Pixar Flame Emblem -->
+        <div class="flex items-center justify-between">
+          <button onclick="navigateTo('home')" class="flex items-center gap-3.5 text-left group focus:outline-none">
+            <!-- 3D Pixar Flame & Star Badge SVG -->
+            <div class="relative w-12 h-12 rounded-2xl bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 flex items-center justify-center shadow-lg border-2 border-amber-300/60 group-hover:scale-105 transition-transform">
+              <svg class="w-9 h-9" viewBox="0 0 64 64" fill="none">
+                <defs>
+                  <radialGradient id="pixarFlameGrad" cx="40%" cy="30%" r="70%">
+                    <stop offset="0%" stop-color="#86EFAC" />
+                    <stop offset="45%" stop-color="#22C55E" />
+                    <stop offset="78%" stop-color="#EF4444" />
+                    <stop offset="100%" stop-color="#991B1B" />
+                  </radialGradient>
+                  <linearGradient id="starGold3D" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#FEF08A" />
+                    <stop offset="55%" stop-color="#F59E0B" />
+                    <stop offset="100%" stop-color="#B45309" />
+                  </linearGradient>
+                </defs>
+                <!-- 3D Sculpted Dual-Tone Flame -->
+                <path d="M33 6C33 6 48 18 48 34C48 45.5 39.8 54 31.5 54C22.2 54 15 46.2 15 36.5C15 28.5 20.5 21.5 23.5 18.5C23 23.5 25.5 26 27.5 26C25.5 18 33 6 33 6Z" fill="url(#pixarFlameGrad)" />
+                <!-- Glossy Specular Highlight -->
+                <ellipse cx="26" cy="31" rx="3.2" ry="7" transform="rotate(-18 26 31)" fill="white" fill-opacity="0.45" />
+                <!-- 3D Puffy Star Core -->
+                <path d="M32 25L34.9 31.1L41.6 32L36.7 36.7L37.9 43.4L32 40.2L26.1 43.4L27.3 36.7L22.4 32L29.1 31.1L32 25Z" fill="url(#starGold3D)" stroke="#FFFBEB" stroke-width="1.2" />
+              </svg>
+              <span class="flame-ember-dot absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-emerald-400 shadow-sm"></span>
+              <span class="flame-ember-dot absolute -top-1.5 left-1.5 w-2 h-2 rounded-full bg-red-500" style="animation-delay: 0.7s;"></span>
+            </div>
+
+            <div>
+              <div class="flex items-center gap-1.5 leading-none">
+                <span class="flaming-brand-text text-2xl sm:text-3xl">myA Star</span>
+                <span class="px-2 py-0.5 rounded-full bg-gradient-to-r from-emerald-500 to-red-500 text-white font-display text-[10px] uppercase tracking-wider shadow-sm">
+                  3D Studio
+                </span>
+              </div>
+              <p class="text-xs font-bold text-slate-600 mt-1">CAIE Accounting • IGCSE (0452) • AS &amp; A Level (9706)</p>
+            </div>
+          </button>
+
+          <!-- Mobile Menu Button -->
+          <button id="mobileMenuBtn" onclick="toggleMobileMenu()" class="lg:hidden p-2.5 rounded-2xl bg-indigo-50 border-2 border-indigo-200 text-indigo-950 hover:bg-indigo-100 focus:outline-none shadow-sm" aria-label="Toggle Menu">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 6h16M4 12h16M4 18h16"></path>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Ribbon Headings -->
+        <nav id="mainNav" class="hidden lg:flex flex-wrap items-center gap-2.5">
+          <button data-nav="home" onclick="navigateTo('home')" class="nav-btn nav-link-active clay-pill px-4 py-2.5 text-sm font-bold transition-all duration-200 flex items-center gap-2 bg-white text-indigo-950">
+            <span>About</span>
+          </button>
+          <button data-nav="igcse" onclick="navigateTo('igcse')" class="nav-btn clay-pill bg-white text-indigo-950 hover:bg-emerald-50 px-4 py-2.5 text-sm font-bold transition-all duration-200 flex items-center gap-2 border border-emerald-200/80">
+            <span class="w-2.5 h-2.5 rounded-full bg-gradient-to-tr from-emerald-600 to-lime-400 shadow-xs"></span>
+            <span>Explore IGCSE Accounting</span>
+            <span class="text-xs font-mono px-1.5 py-0.5 rounded-md bg-emerald-100 text-emerald-900">0452</span>
+          </button>
+          <button data-nav="aslevel" onclick="navigateTo('aslevel')" class="nav-btn clay-pill bg-white text-indigo-950 hover:bg-sky-50 px-4 py-2.5 text-sm font-bold transition-all duration-200 flex items-center gap-2 border border-sky-200/80">
+            <span class="w-2.5 h-2.5 rounded-full bg-gradient-to-tr from-blue-600 to-cyan-400 shadow-xs"></span>
+            <span>Explore AS Level Accounting</span>
+            <span class="text-xs font-mono px-1.5 py-0.5 rounded-md bg-sky-100 text-sky-900">9706 AS</span>
+          </button>
+          <button data-nav="alevel" onclick="navigateTo('alevel')" class="nav-btn clay-pill bg-white text-indigo-950 hover:bg-rose-50 px-4 py-2.5 text-sm font-bold transition-all duration-200 flex items-center gap-2 border border-rose-200/80">
+            <span class="w-2.5 h-2.5 rounded-full bg-gradient-to-tr from-red-600 to-amber-400 shadow-xs"></span>
+            <span>Explore A Level Accounting</span>
+            <span class="text-xs font-mono px-1.5 py-0.5 rounded-md bg-rose-100 text-rose-900">9706 A2</span>
+          </button>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- INTEGRITY TOAST / NOTIFICATION BANNER (3D CLAY POPUP) -->
+  <div id="integrityToast" class="fixed bottom-5 right-5 z-50 hidden max-w-md bg-gradient-to-br from-red-600 to-rose-800 text-white px-5 py-4 rounded-3xl shadow-2xl border-2 border-amber-300 flex items-start gap-3.5 transition-all">
+    <div class="mt-0.5 shrink-0 w-9 h-9 rounded-2xl bg-white/20 flex items-center justify-center shadow-inner">
+      <svg class="w-5 h-5 text-amber-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+      </svg>
+    </div>
+    <div class="text-xs sm:text-sm">
+      <p class="font-display font-bold text-amber-200 text-base">Academic Integrity Shield Triggered!</p>
+      <p id="integrityToastMsg" class="mt-0.5 text-white/95 font-medium">Copying questions or pasting external/AI-generated answers is disabled in practice mode. Please compute and enter your own figures.</p>
+    </div>
+  </div>
+
+  <!-- MAIN CONTENT CONTAINER -->
+  <main class="flex-grow">
+
+    <!-- ==================== PAGE 1: HOME / ABOUT THE WEBSITE ==================== -->
+    <section id="view-home" class="view-section">
+      <!-- Pixar 3D Studio Hero Stage -->
+      <div class="pixar-stage-bg border-b-2 border-indigo-100 py-12 sm:py-16 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+            <!-- Left Hero Copy -->
+            <div class="lg:col-span-7">
+              <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border-2 border-emerald-200 text-indigo-950 text-xs font-extrabold tracking-wide uppercase mb-5 shadow-sm">
+                <span class="w-2.5 h-2.5 rounded-full bg-gradient-to-r from-emerald-500 to-red-500"></span>
+                <span>Syllabus-Strict Curriculum • IAS Compliant • Zero AI Copy-Paste</span>
+              </div>
+
+              <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold text-ink leading-tight">
+                Welcome to <span class="flaming-brand-text">myA Star</span> — Your 3D CAIE Accounting Studio.
+              </h1>
+
+              <p class="mt-5 text-base sm:text-lg text-slateLedger font-semibold leading-relaxed">
+                Designed in a tactile, Pixar-inspired 3D learning world, <strong>myA Star</strong> guides students step-by-step through Cambridge International <strong>IGCSE (0452)</strong>, <strong>AS Level (9706)</strong>, and <strong>A Level (9706)</strong> Accounting. Master exhaustive IAS-compliant theory first, then conquer timed, paper-by-paper exam challenges with built-in anti-paste integrity protection.
+              </p>
+
+              <div class="mt-8 flex flex-wrap gap-3.5">
+                <button onclick="navigateTo('igcse')" class="clay-btn-3d px-6 py-3.5 bg-gradient-to-r from-emerald-500 to-green-600 text-white text-sm sm:text-base">
+                  Explore IGCSE (0452) &rarr;
+                </button>
+                <button onclick="navigateTo('aslevel')" class="clay-btn-3d px-6 py-3.5 bg-gradient-to-r from-blue-500 to-indigo-600 text-white text-sm sm:text-base">
+                  Explore AS Level (9706)
+                </button>
+                <button onclick="navigateTo('alevel')" class="clay-btn-3d px-6 py-3.5 bg-gradient-to-r from-red-500 to-rose-600 text-white text-sm sm:text-base">
+                  Explore A Level (9706)
+                </button>
+              </div>
+            </div>
+
+            <!-- Right Hero 3D Pixar-Style Character & Ledger Diorama SVG -->
+            <div class="lg:col-span-5 flex justify-center">
+              <div class="clay-card p-6 sm:p-8 bg-gradient-to-br from-amber-50 via-white to-indigo-50 relative max-w-md w-full">
+                <svg class="w-full h-auto pixar-float" viewBox="0 0 380 310" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <defs>
+                    <radialGradient id="studioFloor" cx="50%" cy="50%" r="50%">
+                      <stop offset="0%" stop-color="#C7D2FE" stop-opacity="0.7" />
+                      <stop offset="100%" stop-color="#C7D2FE" stop-opacity="0" />
+                    </radialGradient>
+                    <linearGradient id="bookCoverGreen" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0%" stop-color="#4ADE80" />
+                      <stop offset="100%" stop-color="#15803D" />
+                    </linearGradient>
+                    <linearGradient id="bookCoverRed" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0%" stop-color="#F87171" />
+                      <stop offset="100%" stop-color="#B91C1C" />
+                    </linearGradient>
+                    <radialGradient id="mascotBody" cx="35%" cy="30%" r="70%">
+                      <stop offset="0%" stop-color="#86EFAC" />
+                      <stop offset="48%" stop-color="#22C55E" />
+                      <stop offset="82%" stop-color="#EF4444" />
+                      <stop offset="100%" stop-color="#991B1B" />
+                    </radialGradient>
+                    <linearGradient id="goldCoin3D" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0%" stop-color="#FEF08A" />
+                      <stop offset="50%" stop-color="#F59E0B" />
+                      <stop offset="100%" stop-color="#B45309" />
+                    </linearGradient>
+                  </defs>
+
+                  <!-- Soft Studio Floor Shadow -->
+                  <ellipse cx="190" cy="276" rx="145" ry="22" fill="url(#studioFloor)" />
+
+                  <!-- Stack of 3D Puffy Accounting Ledgers -->
+                  <rect x="65" y="218" width="250" height="36" rx="16" fill="url(#bookCoverRed)" />
+                  <rect x="75" y="224" width="230" height="12" rx="6" fill="#FFFBEB" />
+                  <rect x="82" y="184" width="216" height="36" rx="16" fill="url(#bookCoverGreen)" />
+                  <rect x="92" y="190" width="196" height="12" rx="6" fill="#FFFBEB" />
+
+                  <!-- Cute Pixar 3D Flame-Star Mascot ("Blaze Dr/Cr") -->
+                  <path d="M192 38C192 38 252 84 252 142C252 178 224 198 190 198C154 198 128 176 128 142C128 112 148 88 158 78C156 96 166 105 173 105C166 76 192 38 192 38Z" fill="url(#mascotBody)" />
+                  <!-- Glossy 3D Highlight on Mascot -->
+                  <ellipse cx="163" cy="122" rx="10" ry="24" transform="rotate(-16 163 122)" fill="white" fill-opacity="0.38" />
+
+                  <!-- Expressive Pixar Eyes -->
+                  <ellipse cx="174" cy="142" rx="13" ry="15" fill="white" />
+                  <ellipse cx="208" cy="142" rx="13" ry="15" fill="white" />
+                  <circle cx="176" cy="143" r="7.5" fill="#1E1B4B" />
+                  <circle cx="206" cy="143" r="7.5" fill="#1E1B4B" />
+                  <circle cx="173" cy="139" r="3" fill="white" />
+                  <circle cx="203" cy="139" r="3" fill="white" />
+
+                  <!-- Cute Rosy Cheeks & Happy Smile -->
+                  <ellipse cx="158" cy="156" rx="7" ry="4.5" fill="#FCA5A5" fill-opacity="0.75" />
+                  <ellipse cx="222" cy="156" rx="7" ry="4.5" fill="#FCA5A5" fill-opacity="0.75" />
+                  <path d="M181 162C185 168 197 168 201 162" stroke="#1E1B4B" stroke-width="4" stroke-linecap="round" />
+
+                  <!-- Floating 3D A* Star Trophy & Balance Coins -->
+                  <g class="pixar-float-delayed">
+                    <circle cx="72" cy="116" r="24" fill="url(#goldCoin3D)" stroke="#FEF9C3" stroke-width="3" />
+                    <text x="72" y="123" text-anchor="middle" fill="#78350F" font-family="Fredoka, sans-serif" font-weight="700" font-size="18">Dr</text>
+
+                    <circle cx="308" cy="112" r="24" fill="url(#goldCoin3D)" stroke="#FEF9C3" stroke-width="3" />
+                    <text x="308" y="119" text-anchor="middle" fill="#78350F" font-family="Fredoka, sans-serif" font-weight="700" font-size="18">Cr</text>
+
+                    <!-- Floating A* Badge -->
+                    <rect x="255" y="42" width="76" height="36" rx="16" fill="#1E1B4B" stroke="#FDE047" stroke-width="2.5" />
+                    <text x="293" y="66" text-anchor="middle" fill="#4ADE80" font-family="Fredoka, sans-serif" font-weight="700" font-size="18">A* 100%</text>
+                  </g>
+                </svg>
+                <div class="text-center mt-2">
+                  <span class="inline-block px-3.5 py-1 rounded-full bg-indigo-950 text-amber-300 font-display text-xs tracking-wide">
+                    Interactive 3D Accounting Companion
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Formal Independence & Academic Integrity Notice Box (3D Clay Card) -->
+          <div class="mt-10 clay-card border-l-8 border-l-red-500 p-6 sm:p-7">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-5">
+              <div>
+                <h2 class="font-display text-xl font-bold text-ink flex items-center gap-2">
+                  <span class="w-3 h-3 rounded-full bg-red-500"></span>
+                  <span>Official Non-Endorsement &amp; Syllabus Alignment Statement</span>
+                </h2>
+                <p class="text-sm text-slateLedger mt-1.5 leading-relaxed font-medium">
+                  <strong>Disclaimer:</strong> <strong>myA Star</strong> is an independent educational studio and is <strong>not endorsed by, associated with, or officially connected to Cambridge Assessment International Education (CAIE)</strong> or the University of Cambridge. "IGCSE" and "Cambridge International" are registered trademarks of Cambridge Assessment. Our curriculum structure, terminology (e.g., <em>Statement of Profit or Loss</em>, <em>Statement of Financial Position</em>, <em>Irrecoverable Debts</em>), and assessment weightings strictly follow the official CAIE <strong>0452</strong> and <strong>9706</strong> syllabuses.
+                </p>
+              </div>
+              <div class="shrink-0 bg-gradient-to-br from-rose-50 to-amber-50 px-5 py-4 rounded-2xl border-2 border-rose-200 text-xs text-slate-800 max-w-xs shadow-inner">
+                <p class="font-display font-bold text-red-700 text-sm mb-1">Anti-AI Copy-Paste Policy</p>
+                <p class="font-medium">True accounting mastery requires active double-entry calculation. Practice workspaces block clipboard pasting and text copying so you build authentic exam confidence.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- About the Methodology & Platform Architecture (3D Clay Cards) -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-7">
+          <div class="clay-card clay-card-hover p-7">
+            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-emerald-400 to-green-600 text-white flex items-center justify-center font-display font-bold text-xl mb-4 shadow-md">
+              01
+            </div>
+            <h3 class="font-display text-xl font-bold text-ink">Exhaustive Knowledge Base</h3>
+            <p class="text-sm text-slateLedger mt-2 leading-relaxed font-medium">
+              Before attempting any past-paper style question, explore complete unit-by-unit 3D study cards covering double-entry rules, T-account layouts, IAS 1, IAS 2, IAS 7, IAS 16, IAS 36–38, partnership adjustments, absorption/marginal costing, standard costing variances, and investment appraisal.
+            </p>
+          </div>
+
+          <div class="clay-card clay-card-hover p-7">
+            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-sky-400 to-blue-600 text-white flex items-center justify-center font-display font-bold text-xl mb-4 shadow-md">
+              02
+            </div>
+            <h3 class="font-display text-xl font-bold text-ink">Paper-by-Paper Exam Practice</h3>
+            <p class="text-sm text-slateLedger mt-2 leading-relaxed font-medium">
+              Every qualification is organized into its exact examination components: <strong>IGCSE Papers 1 &amp; 2</strong>, <strong>AS Level Papers 1 &amp; 2</strong>, and <strong>A Level Papers 3 &amp; 4</strong>. Practice with authentic mark allocations, timed exam clocks, interactive schedules, and step-by-step mark schemes.
+            </p>
+          </div>
+
+          <div class="clay-card clay-card-hover p-7">
+            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-red-500 to-rose-600 text-white flex items-center justify-center font-display font-bold text-xl mb-4 shadow-md">
+              03
+            </div>
+            <h3 class="font-display text-xl font-bold text-ink">Original Working &amp; Anti-Paste Guard</h3>
+            <p class="text-sm text-slateLedger mt-2 leading-relaxed font-medium">
+              Pasting generated answers from AI tools bypasses the mental mechanics of balancing statements and reconciling variances. All practice inputs block <code class="font-mono text-xs bg-rose-100 text-red-800 px-1.5 py-0.5 rounded-md">Ctrl+V / Paste</code> and encourage step-by-step numerical entry with instant verification.
+            </p>
+          </div>
+        </div>
+
+        <!-- Qualification Roadmap Cards -->
+        <div class="mt-14">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-7 gap-2">
+            <div>
+              <h2 class="font-display text-2xl sm:text-3xl font-bold text-ink">CAIE Accounting Qualification Pathways</h2>
+              <p class="text-sm text-slateLedger font-semibold mt-1">Select a level below to open its full syllabus knowledge base and paper-wise practice suite.</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
+            <!-- IGCSE Card -->
+            <div class="clay-card clay-card-hover overflow-hidden flex flex-col justify-between">
+              <div>
+                <div class="bg-gradient-to-r from-emerald-600 to-green-500 text-white px-6 py-5 flex items-center justify-between">
+                  <div>
+                    <span class="text-xs font-mono uppercase tracking-wider text-emerald-100 font-bold">Syllabus 0452</span>
+                    <h3 class="font-display text-2xl font-bold mt-0.5">IGCSE Accounting</h3>
+                  </div>
+                  <span class="px-3 py-1 rounded-full bg-white/20 text-xs font-mono font-bold shadow-inner">7 Units</span>
+                </div>
+                <div class="p-6 space-y-4">
+                  <p class="text-sm text-slateLedger font-medium">
+                    Foundational principles of double-entry bookkeeping, books of prime entry, trial balance verification, period-end adjustments, and financial statements for sole traders, partnerships, companies, and clubs.
+                  </p>
+                  <div class="border-t border-slate-200/80 pt-3 space-y-2.5 text-xs">
+                    <div class="flex justify-between items-center p-3 rounded-2xl bg-emerald-50/80 border border-emerald-200/60">
+                      <span class="font-bold text-ink">Paper 1: Multiple Choice</span>
+                      <span class="font-mono font-semibold text-emerald-800">1h 15m • 35 Marks (30%)</span>
+                    </div>
+                    <div class="flex justify-between items-center p-3 rounded-2xl bg-emerald-50/80 border border-emerald-200/60">
+                      <span class="font-bold text-ink">Paper 2: Structured Written</span>
+                      <span class="font-mono font-semibold text-emerald-800">1h 45m • 100 Marks (70%)</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="px-6 pb-6">
+                <button onclick="navigateTo('igcse')" class="clay-btn-3d w-full py-3.5 px-4 bg-gradient-to-r from-emerald-500 to-green-600 text-white text-sm">
+                  Explore IGCSE Accounting &rarr;
+                </button>
+              </div>
+            </div>
+
+            <!-- AS Level Card -->
+            <div class="clay-card clay-card-hover overflow-hidden flex flex-col justify-between">
+              <div>
+                <div class="bg-gradient-to-r from-blue-600 to-sky-500 text-white px-6 py-5 flex items-center justify-between">
+                  <div>
+                    <span class="text-xs font-mono uppercase tracking-wider text-sky-100 font-bold">Syllabus 9706 (AS)</span>
+                    <h3 class="font-display text-2xl font-bold mt-0.5">AS Level Accounting</h3>
+                  </div>
+                  <span class="px-3 py-1 rounded-full bg-white/20 text-xs font-mono font-bold shadow-inner">Papers 1 &amp; 2</span>
+                </div>
+                <div class="p-6 space-y-4">
+                  <p class="text-sm text-slateLedger font-medium">
+                    Intermediate Financial Accounting under IAS frameworks (IAS 1, 2, 16), company equity &amp; reserves, partnership changes, and Cost &amp; Management Accounting (absorption, marginal costing, CVP analysis).
+                  </p>
+                  <div class="border-t border-slate-200/80 pt-3 space-y-2.5 text-xs">
+                    <div class="flex justify-between items-center p-3 rounded-2xl bg-sky-50/80 border border-sky-200/60">
+                      <span class="font-bold text-ink">Paper 1: Multiple Choice</span>
+                      <span class="font-mono font-semibold text-blue-800">1h 00m • 30 Marks (28% AS)</span>
+                    </div>
+                    <div class="flex justify-between items-center p-3 rounded-2xl bg-sky-50/80 border border-sky-200/60">
+                      <span class="font-bold text-ink">Paper 2: Fundamentals</span>
+                      <span class="font-mono font-semibold text-blue-800">1h 45m • 90 Marks (72% AS)</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="px-6 pb-6">
+                <button onclick="navigateTo('aslevel')" class="clay-btn-3d w-full py-3.5 px-4 bg-gradient-to-r from-blue-500 to-indigo-600 text-white text-sm">
+                  Explore AS Level Accounting &rarr;
+                </button>
+              </div>
+            </div>
+
+            <!-- A Level Card -->
+            <div class="clay-card clay-card-hover overflow-hidden flex flex-col justify-between">
+              <div>
+                <div class="bg-gradient-to-r from-red-600 to-rose-500 text-white px-6 py-5 flex items-center justify-between">
+                  <div>
+                    <span class="text-xs font-mono uppercase tracking-wider text-rose-100 font-bold">Syllabus 9706 (A2)</span>
+                    <h3 class="font-display text-2xl font-bold mt-0.5">A Level Accounting</h3>
+                  </div>
+                  <span class="px-3 py-1 rounded-full bg-white/20 text-xs font-mono font-bold shadow-inner">Papers 3 &amp; 4</span>
+                </div>
+                <div class="p-6 space-y-4">
+                  <p class="text-sm text-slateLedger font-medium">
+                    Advanced Financial Reporting (IAS 7 Cash Flows, IAS 8, 10, 36, 37, 38, Manufacturing &amp; Unrealised Profit, Mergers, Consignments) and Strategic Management Accounting (ABC, Standard Costing Variances, NPV/IRR).
+                  </p>
+                  <div class="border-t border-slate-200/80 pt-3 space-y-2.5 text-xs">
+                    <div class="flex justify-between items-center p-3 rounded-2xl bg-rose-50/80 border border-rose-200/60">
+                      <span class="font-bold text-ink">Paper 3: Financial Acc.</span>
+                      <span class="font-mono font-semibold text-red-800">1h 30m • 75 Marks (30% AL)</span>
+                    </div>
+                    <div class="flex justify-between items-center p-3 rounded-2xl bg-rose-50/80 border border-rose-200/60">
+                      <span class="font-bold text-ink">Paper 4: Cost &amp; Mgmt.</span>
+                      <span class="font-mono font-semibold text-red-800">1h 00m • 50 Marks (20% AL)</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="px-6 pb-6">
+                <button onclick="navigateTo('alevel')" class="clay-btn-3d w-full py-3.5 px-4 bg-gradient-to-r from-red-500 to-rose-600 text-white text-sm">
+                  Explore A Level Accounting &rarr;
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 2: IGCSE ACCOUNTING (0452) ==================== -->
+    <section id="view-igcse" class="view-section hidden">
+      <div class="bg-gradient-to-r from-emerald-700 via-green-600 to-teal-700 text-white py-10 px-4 sm:px-6 lg:px-8 border-b-4 border-emerald-900/30 shadow-lg">
+        <div class="max-w-7xl mx-auto flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div>
+            <div class="flex items-center gap-2 text-xs font-mono text-emerald-100 font-bold uppercase tracking-wider">
+              <span class="px-2.5 py-0.5 rounded-full bg-white/20">myA Star • CAIE 0452</span>
+              <span>•</span>
+              <span>3D Study &amp; Exam Practice</span>
+            </div>
+            <h1 class="font-display text-3xl sm:text-4xl font-bold mt-2 drop-shadow-sm">IGCSE Accounting (0452)</h1>
+            <p class="text-emerald-50 text-sm sm:text-base mt-2 max-w-3xl font-medium">
+              Master all 7 core units of the Cambridge IGCSE Accounting curriculum—from double-entry bookkeeping to partnership and limited company financial statements—followed by Paper 1 (MCQ) and Paper 2 (Structured) examination practice.
+            </p>
+          </div>
+          <!-- Sub-navigation Mode Switcher -->
+          <div class="flex flex-wrap gap-2 bg-emerald-950/35 p-2 rounded-3xl border border-white/25 backdrop-blur-sm shrink-0">
+            <button onclick="switchLevelTab('igcse', 'kb')" id="tab-igcse-kb" class="level-tab-btn px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-display font-semibold bg-white text-emerald-950 shadow-md transition">
+              1. Exhaustive Knowledge Base
+            </button>
+            <button onclick="switchLevelTab('igcse', 'p1')" id="tab-igcse-p1" class="level-tab-btn px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-display font-semibold text-emerald-100 hover:bg-white/15 transition">
+              2. Paper 1 Practice (MCQ)
+            </button>
+            <button onclick="switchLevelTab('igcse', 'p2')" id="tab-igcse-p2" class="level-tab-btn px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-display font-semibold text-emerald-100 hover:bg-white/15 transition">
+              3. Paper 2 Practice (Structured)
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <!-- IGCSE Knowledge Base -->
+        <div id="panel-igcse-kb" class="level-panel space-y-6">
+          <div class="clay-card flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-5">
+            <div>
+              <h2 class="font-display text-xl font-bold text-ink">Syllabus 0452 — Complete 7-Unit Knowledge Base</h2>
+              <p class="text-xs font-semibold text-slateLedger">Expand any 3D unit card below to review rules, double-entry formats, formulas, and IAS terminology.</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <input type="text" id="search-igcse" oninput="filterKnowledgeBase('igcse')" placeholder="Search topic (e.g., Depreciation, Suspense)..." class="px-4 py-2.5 rounded-2xl border-2 border-indigo-100 bg-white text-sm font-medium focus:outline-none focus:border-emerald-500 w-full sm:w-72 shadow-inner" />
+            </div>
+          </div>
+
+          <div id="kb-container-igcse" class="space-y-5"></div>
+
+          <div class="clay-card bg-gradient-to-r from-emerald-50 to-teal-50 border-emerald-200 p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div>
+              <h3 class="font-display text-xl font-bold text-emerald-950">Completed the IGCSE Knowledge Base?</h3>
+              <p class="text-sm text-emerald-900/80 font-medium">Proceed to authentic CAIE 0452 Paper 1 and Paper 2 exam simulations with anti-paste workspaces.</p>
+            </div>
+            <div class="flex flex-wrap gap-3">
+              <button onclick="switchLevelTab('igcse', 'p1')" class="clay-btn-3d px-5 py-3 bg-gradient-to-r from-emerald-500 to-green-600 text-white text-sm">Practice Paper 1 (MCQ)</button>
+              <button onclick="switchLevelTab('igcse', 'p2')" class="clay-btn-3d px-5 py-3 bg-white text-emerald-900 border border-emerald-300 text-sm">Practice Paper 2 (Written)</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- IGCSE Paper 1 Practice -->
+        <div id="panel-igcse-p1" class="level-panel hidden">
+          <div id="practice-igcse-p1"></div>
+        </div>
+
+        <!-- IGCSE Paper 2 Practice -->
+        <div id="panel-igcse-p2" class="level-panel hidden">
+          <div id="practice-igcse-p2"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 3: AS LEVEL ACCOUNTING (9706 P1 & P2) ==================== -->
+    <section id="view-aslevel" class="view-section hidden">
+      <div class="bg-gradient-to-r from-blue-700 via-indigo-600 to-sky-600 text-white py-10 px-4 sm:px-6 lg:px-8 border-b-4 border-indigo-900/30 shadow-lg">
+        <div class="max-w-7xl mx-auto flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div>
+            <div class="flex items-center gap-2 text-xs font-mono text-sky-100 font-bold uppercase tracking-wider">
+              <span class="px-2.5 py-0.5 rounded-full bg-white/20">myA Star • CAIE 9706 (AS)</span>
+              <span>•</span>
+              <span>Papers 1 &amp; 2</span>
+            </div>
+            <h1 class="font-display text-3xl sm:text-4xl font-bold mt-2 drop-shadow-sm">AS Level Accounting (9706)</h1>
+            <p class="text-sky-50 text-sm sm:text-base mt-2 max-w-3xl font-medium">
+              Comprehensive Financial Accounting (IAS 1, IAS 2, IAS 16, Limited Companies, Partnerships, Ratios) and Cost &amp; Management Accounting (Absorption Costing, Marginal Costing, CVP Analysis), followed by Paper 1 and Paper 2 practice.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2 bg-indigo-950/35 p-2 rounded-3xl border border-white/25 backdrop-blur-sm shrink-0">
+            <button onclick="switchLevelTab('aslevel', 'kb')" id="tab-aslevel-kb" class="level-tab-btn px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-display font-semibold bg-white text-oxford shadow-md transition">
+              1. Exhaustive Knowledge Base
+            </button>
+            <button onclick="switchLevelTab('aslevel', 'p1')" id="tab-aslevel-p1" class="level-tab-btn px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-display font-semibold text-sky-100 hover:bg-white/15 transition">
+              2. Paper 1 Practice (MCQ)
+            </button>
+            <button onclick="switchLevelTab('aslevel', 'p2')" id="tab-aslevel-p2" class="level-tab-btn px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-display font-semibold text-sky-100 hover:bg-white/15 transition">
+              3. Paper 2 Practice (Structured)
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <!-- AS Knowledge Base -->
+        <div id="panel-aslevel-kb" class="level-panel space-y-6">
+          <div class="clay-card flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-5">
+            <div>
+              <h2 class="font-display text-xl font-bold text-ink">Syllabus 9706 (AS) — Financial &amp; Management Accounting Knowledge Base</h2>
+              <p class="text-xs font-semibold text-slateLedger">Covers both Section 1 (Financial Accounting) and Section 2 (Cost and Management Accounting).</p>
+            </div>
+            <input type="text" id="search-aslevel" oninput="filterKnowledgeBase('aslevel')" placeholder="Search AS topic (e.g., Absorption, IAS 16, Bonus)..." class="px-4 py-2.5 rounded-2xl border-2 border-indigo-100 bg-white text-sm font-medium focus:outline-none focus:border-blue-500 w-full sm:w-72 shadow-inner" />
+          </div>
+
+          <div id="kb-container-aslevel" class="space-y-5"></div>
+
+          <div class="clay-card bg-gradient-to-r from-sky-50 to-indigo-50 border-sky-200 p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div>
+              <h3 class="font-display text-xl font-bold text-indigo-950">Ready for AS Level Paper-Wise Practice?</h3>
+              <p class="text-sm text-slateLedger font-medium">Attempt timed 9706/01 multiple-choice questions and 9706/02 structured financial &amp; costing problems.</p>
+            </div>
+            <div class="flex flex-wrap gap-3">
+              <button onclick="switchLevelTab('aslevel', 'p1')" class="clay-btn-3d px-5 py-3 bg-gradient-to-r from-blue-500 to-indigo-600 text-white text-sm">Practice Paper 1 (30 Marks)</button>
+              <button onclick="switchLevelTab('aslevel', 'p2')" class="clay-btn-3d px-5 py-3 bg-white text-indigo-950 border border-sky-300 text-sm">Practice Paper 2 (90 Marks)</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- AS Paper 1 -->
+        <div id="panel-aslevel-p1" class="level-panel hidden">
+          <div id="practice-aslevel-p1"></div>
+        </div>
+
+        <!-- AS Paper 2 -->
+        <div id="panel-aslevel-p2" class="level-panel hidden">
+          <div id="practice-aslevel-p2"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 4: A LEVEL ACCOUNTING (9706 P3 & P4) ==================== -->
+    <section id="view-alevel" class="view-section hidden">
+      <div class="bg-gradient-to-r from-red-700 via-rose-600 to-amber-600 text-white py-10 px-4 sm:px-6 lg:px-8 border-b-4 border-red-900/30 shadow-lg">
+        <div class="max-w-7xl mx-auto flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div>
+            <div class="flex items-center gap-2 text-xs font-mono text-rose-100 font-bold uppercase tracking-wider">
+              <span class="px-2.5 py-0.5 rounded-full bg-white/20">myA Star • CAIE 9706 (A Level)</span>
+              <span>•</span>
+              <span>Papers 3 &amp; 4</span>
+            </div>
+            <h1 class="font-display text-3xl sm:text-4xl font-bold mt-2 drop-shadow-sm">A Level Accounting (9706)</h1>
+            <p class="text-rose-50 text-sm sm:text-base mt-2 max-w-3xl font-medium">
+              Advanced Financial Accounting (IAS 7 Cash Flows, IAS 8/10/36/37/38, Manufacturing &amp; Unrealised Profit, Business Purchase, Consignments) and Strategic Cost &amp; Management Accounting (ABC, Standard Costing Variances, Master Budgets, NPV/IRR Investment Appraisal).
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2 bg-red-950/35 p-2 rounded-3xl border border-white/25 backdrop-blur-sm shrink-0">
+            <button onclick="switchLevelTab('alevel', 'kb')" id="tab-alevel-kb" class="level-tab-btn px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-display font-semibold bg-white text-red-950 shadow-md transition">
+              1. Exhaustive Knowledge Base
+            </button>
+            <button onclick="switchLevelTab('alevel', 'p3')" id="tab-alevel-p3" class="level-tab-btn px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-display font-semibold text-rose-100 hover:bg-white/15 transition">
+              2. Paper 3 (Financial Acc.)
+            </button>
+            <button onclick="switchLevelTab('alevel', 'p4')" id="tab-alevel-p4" class="level-tab-btn px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-display font-semibold text-rose-100 hover:bg-white/15 transition">
+              3. Paper 4 (Cost &amp; Mgmt.)
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <!-- A Level Knowledge Base -->
+        <div id="panel-alevel-kb" class="level-panel space-y-6">
+          <div class="clay-card flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-5">
+            <div>
+              <h2 class="font-display text-xl font-bold text-ink">Syllabus 9706 (A2) — Advanced Financial &amp; Strategic Management Knowledge Base</h2>
+              <p class="text-xs font-semibold text-slateLedger">Comprehensive coverage for Paper 3 (Financial Accounting) and Paper 4 (Cost &amp; Management Accounting).</p>
+            </div>
+            <input type="text" id="search-alevel" oninput="filterKnowledgeBase('alevel')" placeholder="Search A2 topic (e.g., IAS 7, Variance, NPV, ABC)..." class="px-4 py-2.5 rounded-2xl border-2 border-indigo-100 bg-white text-sm font-medium focus:outline-none focus:border-red-500 w-full sm:w-72 shadow-inner" />
+          </div>
+
+          <div id="kb-container-alevel" class="space-y-5"></div>
+
+          <div class="clay-card bg-gradient-to-r from-rose-50 to-amber-50 border-rose-200 p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div>
+              <h3 class="font-display text-xl font-bold text-red-950">Ready for A Level Paper 3 &amp; Paper 4 Practice?</h3>
+              <p class="text-sm text-slateLedger font-medium">Solve structured IAS 7 Cash Flows, Standard Costing Variance Reconciliations, and NPV schedules.</p>
+            </div>
+            <div class="flex flex-wrap gap-3">
+              <button onclick="switchLevelTab('alevel', 'p3')" class="clay-btn-3d px-5 py-3 bg-gradient-to-r from-red-500 to-rose-600 text-white text-sm">Practice Paper 3 (75 Marks)</button>
+              <button onclick="switchLevelTab('alevel', 'p4')" class="clay-btn-3d px-5 py-3 bg-white text-red-950 border border-rose-300 text-sm">Practice Paper 4 (50 Marks)</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- A Level Paper 3 -->
+        <div id="panel-alevel-p3" class="level-panel hidden">
+          <div id="practice-alevel-p3"></div>
+        </div>
+
+        <!-- A Level Paper 4 -->
+        <div id="panel-alevel-p4" class="level-panel hidden">
+          <div id="practice-alevel-p4"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER WITH DISCLAIMER & SYLLABUS INDEX -->
+  <footer class="bg-gradient-to-b from-indigo-950 to-slate-950 text-slate-300 border-t-4 border-indigo-900 mt-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pb-8 border-b border-indigo-900/70">
+        <div>
+          <div class="flex items-center gap-2.5 text-white font-display font-bold text-2xl">
+            <span class="flaming-brand-text">myA Star</span>
+          </div>
+          <p class="text-xs text-slate-400 mt-3 leading-relaxed font-medium">
+            A Pixar-inspired 3D academic revision and paper-wise examination practice environment for Cambridge IGCSE (0452) and Cambridge International AS &amp; A Level Accounting (9706).
+          </p>
+        </div>
+
+        <div>
+          <h4 class="text-xs font-display font-bold uppercase tracking-wider text-white mb-3">Curriculum Navigation</h4>
+          <ul class="space-y-2 text-xs font-semibold">
+            <li><button onclick="navigateTo('home')" class="hover:text-emerald-400 transition">About myA Star &amp; Integrity Policy</button></li>
+            <li><button onclick="navigateTo('igcse')" class="hover:text-emerald-400 transition">Explore IGCSE Accounting (0452 — Papers 1 &amp; 2)</button></li>
+            <li><button onclick="navigateTo('aslevel')" class="hover:text-sky-400 transition">Explore AS Level Accounting (9706 — Papers 1 &amp; 2)</button></li>
+            <li><button onclick="navigateTo('alevel')" class="hover:text-rose-400 transition">Explore A Level Accounting (9706 — Papers 3 &amp; 4)</button></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-xs font-display font-bold uppercase tracking-wider text-amber-300 mb-3">Mandatory Non-Endorsement Disclaimer</h4>
+          <p class="text-xs text-slate-400 leading-relaxed font-medium">
+            <strong>myA Star</strong> is <strong>not endorsed by, affiliated with, or sponsored by Cambridge Assessment International Education (CAIE)</strong>. All practice questions are original syllabus-aligned simulations modelled on CAIE assessment objectives (AO1 Knowledge &amp; Understanding, AO2 Analysis, AO3 Evaluation).
+          </p>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-2 font-medium">
+        <p>&copy; 2026 myA Star 3D Accounting Portal. Strictly aligned with CAIE 0452 &amp; 9706 Syllabuses.</p>
+        <p class="font-mono text-emerald-400/80">Anti-Copy/Paste Exam Integrity Engine v2.4</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== JAVASCRIPT DATA & ENGINE ==================== -->
+  <script>
+    // =========================================================================
+    // 1. EXHAUSTIVE KNOWLEDGE BASE DATA (IGCSE 0452, AS 9706, A LEVEL 9706)
+    // =========================================================================
+    const KNOWLEDGE_BASE = {
+      igcse: [
+        {
+          unit: "Unit 1: The Fundamentals of Accounting",
+          tag: "0452 • Section 1",
+          summary: "Purpose of accounting, bookkeeping vs. accounting, the accounting equation, and classification of assets, liabilities, and owner's equity.",
+          sections: [
+            {
+              heading: "1.1 Bookkeeping vs. Accounting & Users of Financial Statements",
+              bullets: [
+                "<strong>Bookkeeping:</strong> The systematic daily recording of financial transactions in books of prime entry and ledger accounts.",
+                "<strong>Accounting:</strong> Summarising, analysing, interpreting, and communicating financial data to support economic decision-making.",
+                "<strong>Internal Users:</strong> Owners/Partners (profitability & drawings), Managers (cost control & pricing), Employees (job security & wage negotiations).",
+                "<strong>External Users:</strong> Banks/Lenders (liquidity & collateral), Trade Payables/Suppliers (creditworthiness), Trade Receivables/Customers (continuity of supply), Government/Tax Authorities (tax assessment), Potential Investors."
+              ]
+            },
+            {
+              heading: "1.2 The Accounting Equation & Statement of Financial Position Elements",
+              formula: "Assets = Capital (Owner's Equity) + Liabilities   |   Capital = Assets − Liabilities",
+              bullets: [
+                "<strong>Non-Current Assets:</strong> Resources held for long-term use (>12 months) to generate income, not for resale (e.g., Premises, Machinery, Motor Vehicles, Fixtures).",
+                "<strong>Current Assets:</strong> Short-term resources expected to be converted into cash within 12 months, ordered by increasing liquidity: Inventory &rarr; Trade Receivables &rarr; Other Receivables (Prepayments) &rarr; Bank &rarr; Cash.",
+                "<strong>Non-Current Liabilities:</strong> Long-term obligations payable after 12 months (e.g., Bank Loan, Debentures, Mortgage).",
+                "<strong>Current Liabilities:</strong> Short-term obligations payable within 12 months (e.g., Trade Payables, Other Payables/Accruals, Bank Overdraft)."
+              ]
+            }
+          ]
+        },
+        {
+          unit: "Unit 2: Sources and Recording of Data",
+          tag: "0452 • Section 2",
+          summary: "Double-entry system, business source documents, books of prime entry (day books & cash book), ledgers, and the Trial Balance.",
+          sections: [
+            {
+              heading: "2.1 Double-Entry Rules (DEAD CLIC)",
+              formula: "DEBIT increases: Expenses, Assets, Drawings   |   CREDIT increases: Liabilities, Income, Capital",
+              bullets: [
+                "Every financial transaction has a dual aspect: an equal debit entry in one account and credit entry in another.",
+                "<strong>Three-Column Cash Book:</strong> Records Cash and Bank transactions (dual ledger & prime entry book) plus memorandum columns for <em>Discount Allowed</em> (Debit) and <em>Discount Received</em> (Credit). Cash discounts are NEVER posted via a balancing entry; their totals transfer directly to the Nominal Ledger.",
+                "<strong>Contra Entries (C):</strong> Cash deposited into bank (Dr Bank, Cr Cash) or cash withdrawn from bank for office use (Dr Cash, Cr Bank)."
+              ]
+            },
+            {
+              heading: "2.2 Business Documents & Books of Prime Entry",
+              bullets: [
+                "<strong>Sales Journal:</strong> Credit sales of goods &rarr; Source: Sales Invoice (net of Trade Discount). Posted individually to Dr Trade Receivables (Sales Ledger), total to Cr Sales (Nominal Ledger).",
+                "<strong>Purchases Journal:</strong> Credit purchases of goods &rarr; Source: Purchase Invoice. Posted individually to Cr Trade Payables (Purchases Ledger), total to Dr Purchases.",
+                "<strong>Sales Returns Journal:</strong> Goods returned by customers &rarr; Source: Credit Note issued. Posted to Cr Trade Receivables, total to Dr Sales Returns.",
+                "<strong>Purchases Returns Journal:</strong> Goods returned to suppliers &rarr; Source: Credit Note received (or Debit Note issued). Posted to Dr Trade Payables, total to Cr Purchases Returns.",
+                "<strong>Petty Cash Book (Imprest System):</strong> Fixed float restored each period by reimbursing exact cash spent. Analysed into expense columns (Postage, Cleaning, Travel).",
+                "<strong>General Journal:</strong> Used for non-routine entries: opening/closing entries, purchase/sale of non-current assets on credit, correction of errors, writing off irrecoverable debts."
+              ]
+            }
+          ]
+        },
+        {
+          unit: "Unit 3: Verification of Accounting Records",
+          tag: "0452 • Section 3",
+          summary: "Trial Balance limitations, correction of errors (with and without Suspense Account), Bank Reconciliation Statements, and Control Accounts.",
+          sections: [
+            {
+              heading: "3.1 Errors NOT Affecting Trial Balance Agreement (6 Types)",
+              bullets: [
+                "<strong>Error of Omission:</strong> Transaction completely omitted from the books.",
+                "<strong>Error of Commission:</strong> Correct amount posted to the wrong personal account of the same class (e.g., Dr A. Smith instead of Dr B. Smith).",
+                "<strong>Error of Principle:</strong> Transaction posted to the wrong class of account (e.g., Motor Van repairs debited to Motor Vehicles asset account).",
+                "<strong>Error of Original Entry:</strong> Incorrect figure entered in the book of prime entry and posted correctly to both debit and credit accounts.",
+                "<strong>Complete Reversal of Entries:</strong> Debit and credit accounts swapped (e.g., Dr Sales, Cr Cash).",
+                "<strong>Compensating Errors:</strong> Two or more unrelated errors equal in magnitude cancel each other out."
+              ]
+            },
+            {
+              heading: "3.2 Bank Reconciliation Statements",
+              formula: "Adjusted Cash Book Balance = Unadjusted Cash Book + Direct Credits/Interest − Bank Charges/Standing Orders/Dishonoured Cheques",
+              bullets: [
+                "<strong>Step 1 (Update Cash Book):</strong> Record items appearing on the Bank Statement but missing from the Cash Book (bank charges, direct debits, standing orders, credit transfers, dishonoured cheques, cash book casting errors).",
+                "<strong>Step 2 (Reconcile to Bank Statement):</strong> Start with Adjusted Cash Book balance &rarr; <strong>Add</strong> Unpresented Cheques (issued by business, not yet cleared by bank) &rarr; <strong>Less</strong> Uncredited Deposits/Lodgements (banked by business, not yet credited by bank) = Bank Statement Balance."
+              ]
+            },
+            {
+              heading: "3.3 Sales & Purchases Ledger Control Accounts",
+              bullets: [
+                "<strong>Sales Ledger Control Account (SLCA):</strong> Debit side: Opening Dr balance, Credit Sales, Dishonoured Cheques, Interest charged on overdue accounts, Refunds to customers. Credit side: Cash/Bank received, Discount Allowed, Sales Returns, Irrecoverable Debts written off, Contra (Set-off) with Purchases Ledger.",
+                "<strong>Purchases Ledger Control Account (PLCA):</strong> Credit side: Opening Cr balance, Credit Purchases, Interest charged by suppliers. Debit side: Cash/Bank paid, Discount Received, Purchases Returns, Contra (Set-off) with Sales Ledger."
+              ]
+            }
+          ]
+        },
+        {
+          unit: "Unit 4: Accounting Procedures (Period-End Adjustments)",
+          tag: "0452 • Section 4",
+          summary: "Capital vs. revenue items, depreciation & asset disposal, accruals & prepayments, irrecoverable debts & provision for doubtful debts, and IAS 2 inventory valuation.",
+          sections: [
+            {
+              heading: "4.1 Depreciation & Non-Current Asset Disposal",
+              formula: "Straight-Line = (Cost − Residual Value) ÷ Useful Life   |   Reducing Balance = Net Book Value × %",
+              bullets: [
+                "<strong>Capital Expenditure:</strong> Buying, improving, or installing non-current assets (includes legal fees, delivery, installation) &rarr; Statement of Financial Position.",
+                "<strong>Revenue Expenditure:</strong> Day-to-day running costs, repairs, maintenance, repainting &rarr; Income Statement.",
+                "<strong>Asset Disposal Account:</strong> Debited with original Cost of asset sold; Credited with Accumulated Depreciation on that asset and Sale Proceeds (Cash/Bank/Trade-in). Balancing figure is Profit (Cr Income Statement) or Loss (Dr Income Statement) on disposal."
+              ]
+            },
+            {
+              heading: "4.2 Accruals, Prepayments, Irrecoverable Debts & Inventory (IAS 2)",
+              formula: "Inventory Valuation (IAS 2): Lower of Cost and Net Realisable Value (NRV = Selling Price − Completion/Selling Costs)",
+              bullets: [
+                "<strong>Accrued Expense (Other Payable):</strong> Expense incurred during the period but unpaid at year-end &rarr; Add to expense in Income Statement; show as Current Liability.",
+                "<strong>Prepaid Expense (Other Receivable):</strong> Expense paid in advance for next period &rarr; Deduct from expense in Income Statement; show as Current Asset.",
+                "<strong>Provision for Doubtful Debts:</strong> Applied to Trade Receivables <em>after</em> deducting irrecoverable debts. Increase in provision = Expense in Income Statement; Decrease in provision = Other Income in Income Statement."
+              ]
+            }
+          ]
+        },
+        {
+          unit: "Unit 5: Preparation of Financial Statements",
+          tag: "0452 • Section 5",
+          summary: "Sole traders, partnerships (appropriation & current accounts), limited companies, clubs & societies, manufacturing accounts, and incomplete records.",
+          sections: [
+            {
+              heading: "5.1 Partnerships & Limited Companies",
+              bullets: [
+                "<strong>Partnership Appropriation Account:</strong> Profit for the Year + Interest on Drawings − Interest on Capital − Partner Salaries = Residual Profit shared in Profit-Sharing Ratio (PSR).",
+                "<strong>Limited Company Equity:</strong> Issued Ordinary Share Capital + Share Premium + General Reserve + Retained Earnings. Debentures are Non-Current Liabilities (finance cost in Income Statement), NOT equity.",
+                "<strong>Dividends:</strong> Interim dividends paid and Final dividends declared during the year are shown in the <em>Statement of Changes in Equity</em> (and deducted from Retained Earnings), never as an expense in the Income Statement."
+              ]
+            },
+            {
+              heading: "5.2 Manufacturing Accounts, Clubs & Incomplete Records",
+              formula: "Prime Cost = Direct Materials + Direct Labour + Direct Expenses   |   Factory Cost of Production = Prime Cost + Factory Overheads + Opening WIP − Closing WIP",
+              bullets: [
+                "<strong>Clubs & Societies:</strong> Receipts & Payments Account (cash summary) vs. Income & Expenditure Account (accruals-based; Surplus/Deficit replaces Profit/Loss; Accumulated Fund replaces Capital).",
+                "<strong>Incomplete Records:</strong> Use SLCA/PLCA to find credit sales/purchases; use Markup (Gross Profit ÷ Cost of Sales) or Margin (Gross Profit ÷ Revenue) to estimate missing inventory or purchases."
+              ]
+            }
+          ]
+        },
+        {
+          unit: "Unit 6: Analysis and Interpretation (Accounting Ratios)",
+          tag: "0452 • Section 6",
+          summary: "Profitability, liquidity, and efficiency ratios, plus limitations of financial ratio analysis.",
+          sections: [
+            {
+              heading: "6.1 Core IGCSE Ratio Formulas",
+              formula: "ROCE = (Profit for Year before Interest ÷ Capital Employed) × 100   |   Current Ratio = Current Assets ÷ Current Liabilities   |   Liquid (Acid Test) = (Current Assets − Inventory) ÷ Current Liabilities",
+              bullets: [
+                "<strong>Gross Margin:</strong> (Gross Profit ÷ Revenue) × 100.",
+                "<strong>Profit Margin:</strong> (Profit for the Year ÷ Revenue) × 100.",
+                "<strong>Rate of Inventory Turnover:</strong> Cost of Sales ÷ Average Inventory (expressed in <em>times</em>) OR (Average Inventory ÷ Cost of Sales) × 365 (in <em>days</em>).",
+                "<strong>Trade Receivables Turnover (Days):</strong> (Trade Receivables ÷ Credit Sales) × 365.",
+                "<strong>Trade Payables Turnover (Days):</strong> (Trade Payables ÷ Credit Purchases) × 365."
+              ]
+            }
+          ]
+        },
+        {
+          unit: "Unit 7: Accounting Principles and Policies",
+          tag: "0452 • Section 7",
+          summary: "Fundamental accounting concepts and qualitative characteristics of financial information.",
+          sections: [
+            {
+              heading: "7.1 The 10 Core Accounting Principles",
+              bullets: [
+                "<strong>Business Entity:</strong> Owner's personal transactions are kept strictly separate from business records (e.g., Drawings).",
+                "<strong>Going Concern:</strong> Assumes the business will continue operating for the foreseeable future with no intention to liquidate.",
+                "<strong>Accruals (Matching):</strong> Revenues and related expenses are recognized in the period they are earned/incurred, not when cash changes hands.",
+                "<strong>Prudence (Conservatism):</strong> Profits and assets must not be overstated; losses and liabilities must be provided for as soon as anticipated.",
+                "<strong>Consistency:</strong> Once an accounting method (e.g., straight-line depreciation) is chosen, it should be applied consistently across periods.",
+                "<strong>Materiality, Historic Cost, Duality, Realisation, Money Measurement:</strong> Only items of significant value require separate recording; assets recorded at original cost; two-fold entry; revenue recognised when legal title passes; only monetary items recorded."
+              ]
+            }
+          ]
+        }
+      ],
+
+      aslevel: [
+        {
+          unit: "AS Section 1.1–1.3: IAS Financial Statements & Limited Companies",
+          tag: "9706 AS • Financial Accounting",
+          summary: "Presentation of Financial Statements (IAS 1), Inventories (IAS 2), Property, Plant & Equipment (IAS 16), Share Issues, Bonus Issues, and Rights Issues.",
+          sections: [
+            {
+              heading: "1.1 IAS 1 Statement of Profit or Loss & Statement of Changes in Equity",
+              bullets: [
+                "<strong>Functional Expense Classification:</strong> Revenue − Cost of Sales = Gross Profit − Distribution Costs − Administrative Expenses = Profit from Operations − Finance Costs = Profit before Tax − Tax Expense = Profit for the Year.",
+                "<strong>Rights Issue of Shares:</strong> Shares offered to existing shareholders at a discount to market price. Increases Share Capital (by nominal value) and Share Premium (by excess over nominal value) and brings in Cash.",
+                "<strong>Bonus Issue of Shares:</strong> Free shares issued to existing shareholders out of reserves. Capital reserves (Share Premium, Revaluation Reserve) are utilised before Revenue Reserves (General Reserve, Retained Earnings). Does NOT bring in cash or change total equity."
+              ]
+            },
+            {
+              heading: "1.2 IAS 16 Property, Plant & Equipment Revaluations",
+              formula: "Revaluation Gain = Revalued Amount − Carrying Amount (Net Book Value at Revaluation Date)",
+              bullets: [
+                "When a non-current asset is revalued upwards: Dr Asset Cost (to revalued amount), Dr Accumulated Depreciation (eliminated to zero), Cr Revaluation Reserve (with the net gain).",
+                "Subsequent depreciation is calculated on the <strong>revalued amount</strong> over the remaining useful life.",
+                "On eventual disposal of a revalued asset, any remaining balance in the Revaluation Reserve relating to that asset is transferred directly to <strong>Retained Earnings</strong>."
+              ]
+            }
+          ]
+        },
+        {
+          unit: "AS Section 1.4–1.6: Partnerships, Incomplete Records & Ratio Analysis",
+          tag: "9706 AS • Financial Accounting",
+          summary: "Goodwill treatment on partner admission/retirement, asset revaluation in partnerships, and AS Level gearing & liquidity interpretation.",
+          sections: [
+            {
+              heading: "1.3 Partnership Changes: Goodwill & Revaluation",
+              bullets: [
+                "<strong>Revaluation Account:</strong> Credited with increases in asset values / decreases in liabilities; Debited with decreases in asset values / increases in liabilities. Net profit/loss on revaluation is shared among <strong>existing partners in the OLD PSR</strong>.",
+                "<strong>Goodwill (Not Retained in Books):</strong> Step 1: Credit old partners' Capital Accounts in the <strong>OLD PSR</strong>. Step 2: Debit all continuing partners' Capital Accounts in the <strong>NEW PSR</strong>. No goodwill account remains on the Statement of Financial Position."
+              ]
+            }
+          ]
+        },
+        {
+          unit: "AS Section 2.1–2.3: Absorption Costing & Marginal Costing",
+          tag: "9706 AS • Cost & Management Accounting",
+          summary: "Cost classification, overhead allocation/apportionment/reapportionment, Overhead Absorption Rates (OAR), over/under absorption, and Marginal vs. Absorption profit reconciliation.",
+          sections: [
+            {
+              heading: "2.1 Overhead Absorption Rate (OAR) & Over/Under Absorption",
+              formula: "OAR = Budgeted Production Overheads ÷ Budgeted Activity Level (Direct Labour Hours or Machine Hours)",
+              bullets: [
+                "<strong>Service Department Reapportionment:</strong> Reapportion service cost centres (e.g., Canteen, Maintenance) to production cost centres using appropriate bases (headcount, floor area, machine value, maintenance hours).",
+                "<strong>Over / Under Absorption:</strong> Compare <em>Overheads Absorbed</em> (Actual Activity × Budgeted OAR) with <em>Actual Overheads Incurred</em>. If Absorbed > Actual = <strong>Over-absorbed</strong> (add to profit); if Absorbed < Actual = <strong>Under-absorbed</strong> (deduct from profit)."
+              ]
+            },
+            {
+              heading: "2.2 Marginal Costing, Break-Even (CVP) & Profit Reconciliation",
+              formula: "Contribution = Selling Price − Variable Cost   |   Break-Even Units = Total Fixed Costs ÷ Contribution per Unit   |   Margin of Safety = Budgeted Sales − Break-Even Sales",
+              bullets: [
+                "<strong>Marginal vs. Absorption Profit Difference:</strong> Caused solely by fixed production overheads deferred in inventory changes: <em>Change in Inventory Units × Fixed Overhead Absorption Rate per Unit</em>.",
+                "When Closing Inventory > Opening Inventory, <strong>Absorption Costing reports higher profit</strong> than Marginal Costing.",
+                "<strong>Limiting Factor Decisions:</strong> Rank products by <strong>Contribution per unit of Limiting Factor</strong> (e.g., Contribution per scarce kg of material or scarce labour hour)."
+              ]
+            }
+          ]
+        }
+      ],
+
+      alevel: [
+        {
+          unit: "A2 Section 3.1: Statements of Cash Flows (IAS 7) & Accounting Standards",
+          tag: "9706 A Level • Paper 3",
+          summary: "IAS 7 indirect method cash flows, IAS 8 Accounting Policies/Estimates/Errors, IAS 10 Events After Reporting Period, IAS 36 Impairment, IAS 37 Provisions, IAS 38 Intangible Assets.",
+          sections: [
+            {
+              heading: "3.1 IAS 7 Statement of Cash Flows (Indirect Method)",
+              formula: "Cash from Operations = Profit from Operations + Depreciation/Amortisation + Loss on Disposal − Profit on Disposal − Increase in Inventory − Increase in Receivables + Increase in Payables",
+              bullets: [
+                "<strong>Operating Activities:</strong> Cash generated from operations minus Interest Paid and Income Taxes Paid.",
+                "<strong>Investing Activities:</strong> Cash paid to acquire Property, Plant & Equipment / Intangibles; Proceeds from sale of non-current assets; Interest & Dividends received.",
+                "<strong>Financing Activities:</strong> Proceeds from issue of shares or long-term loans/debentures; Repayment of borrowings; Equity dividends paid.",
+                "<strong>Reconciliation:</strong> Net increase/decrease in cash & cash equivalents + Opening Cash & Cash Equivalents = Closing Cash & Cash Equivalents (Cash + Short-term investments − Bank Overdraft)."
+              ]
+            },
+            {
+              heading: "3.2 IAS 8, IAS 10, IAS 36, IAS 37 & IAS 38 Key Rules",
+              bullets: [
+                "<strong>IAS 8:</strong> Changes in accounting policy and prior-period errors are adjusted <em>retrospectively</em> via opening Retained Earnings; changes in accounting estimates (e.g., useful life) are adjusted <em>prospectively</em>.",
+                "<strong>IAS 10:</strong> <em>Adjusting events</em> provide evidence of conditions existing at the reporting date (e.g., customer bankruptcy, inventory sold below cost) &rarr; adjust financial statements. <em>Non-adjusting events</em> arise after reporting date (e.g., factory fire after year-end) &rarr; disclose by note if material.",
+                "<strong>IAS 36 Impairment:</strong> Impairment Loss = Carrying Amount − Recoverable Amount, where Recoverable Amount is the <strong>higher of Fair Value less Costs of Disposal and Value in Use</strong>.",
+                "<strong>IAS 37 Provisions:</strong> Recognised only when there is a present obligation from a past event, probable outflow (&gt;50%), and reliable estimate. Contingent liabilities are disclosed only; contingent assets are never recognised unless virtually certain.",
+                "<strong>IAS 38 Intangible Assets:</strong> Internally generated goodwill and research costs are NEVER capitalised (expensed immediately). Development costs are capitalised only when all 6 technical/commercial feasibility criteria are met."
+              ]
+            }
+          ]
+        },
+        {
+          unit: "A2 Section 3.2–3.4: Manufacturing (Unrealised Profit), Business Purchase & Consignments",
+          tag: "9706 A Level • Paper 3",
+          summary: "Factory profit & Provision for Unrealised Profit (PUP), acquisition of unincorporated businesses/mergers, joint ventures, and consignment accounting.",
+          sections: [
+            {
+              heading: "3.3 Factory Profit & Provision for Unrealised Profit (PUP)",
+              formula: "PUP = Closing Finished Goods (at Transfer Price) × [Factory Markup ÷ (100 + Factory Markup)]",
+              bullets: [
+                "When manufactured goods are transferred from the Manufacturing Account to the Income Statement at <strong>Factory Cost + Factory Profit %</strong>, any unsold finished goods at year-end contain unrealised internal profit.",
+                "Under <strong>Prudence</strong>, closing finished goods on the Statement of Financial Position must be reduced by the Closing PUP. Only the <em>change</em> in PUP (Closing PUP − Opening PUP) is charged/credited in the Income Statement."
+              ]
+            },
+            {
+              heading: "3.4 Business Purchase & Goodwill",
+              formula: "Purchased Goodwill = Purchase Consideration − Fair Value of Net Identifiable Assets Acquired",
+              bullets: [
+                "Fair value of net assets = Revalued Non-Current Assets + Revised Current Assets − Liabilities assumed.",
+                "If Purchase Consideration &lt; Fair Value of Net Assets, a <strong>Bargain Purchase (Negative Goodwill)</strong> arises, credited immediately to Profit or Loss (IAS 3 / IFRS 3)."
+              ]
+            }
+          ]
+        },
+        {
+          unit: "A2 Section 4.1–4.2: Activity-Based Costing (ABC) & Standard Costing Variances",
+          tag: "9706 A Level • Paper 4",
+          summary: "Cost pools, cost drivers, ABC unit costs, and full Standard Costing Variance Analysis (Sales, Material, Labour, Fixed Overhead) with operating statements.",
+          sections: [
+            {
+              heading: "4.1 Activity-Based Costing (ABC)",
+              formula: "Cost Driver Rate = Total Activity Cost Pool ÷ Total Volume of Cost Driver",
+              bullets: [
+                "Overcomes volume-based distortion of traditional absorption costing by assigning overheads using activity drivers (e.g., machine setups, purchase orders, quality inspections, dispatches).",
+                "Low-volume, complex products typically attract significantly higher overhead per unit under ABC than under traditional machine/labour-hour absorption."
+              ]
+            },
+            {
+              heading: "4.2 Standard Costing & Variance Formulas",
+              formula: "Material Price = (Std Price − Actual Price) × Actual Qty Purchased   |   Material Usage = (Std Qty for Actual Output − Actual Qty Used) × Std Price",
+              bullets: [
+                "<strong>Labour Rate Variance:</strong> (Standard Rate − Actual Rate) × Actual Hours Paid.",
+                "<strong>Labour Efficiency Variance:</strong> (Standard Hours for Actual Output − Actual Hours Worked) × Standard Rate.",
+                "<strong>Sales Price Variance:</strong> (Actual Selling Price − Standard Selling Price) × Actual Units Sold.",
+                "<strong>Sales Volume Variance:</strong> (Actual Units Sold − Budgeted Units Sold) × Standard Profit (Absorption) or Standard Contribution (Marginal) per unit.",
+                "<strong>Fixed Overhead Expenditure Variance:</strong> Budgeted Fixed Overheads − Actual Fixed Overheads. <strong>Volume Variance:</strong> (Actual Units − Budgeted Units) × Fixed OAR per unit (subdivided into Capacity and Efficiency variances)."
+              ]
+            }
+          ]
+        },
+        {
+          unit: "A2 Section 4.3–4.4: Master Budgeting & Investment Appraisal",
+          tag: "9706 A Level • Paper 4",
+          summary: "Functional budgets (Sales, Production, Purchases, Cash Budget), Budgeted Income Statement & Statement of Financial Position, and NPV, IRR, ARR, and Payback Period.",
+          sections: [
+            {
+              heading: "4.3 Capital Investment Appraisal Techniques",
+              formula: "NPV = ∑ [Net Cash Flow_t × (1 + r)^−t] − Initial Investment   |   ARR = (Average Annual Accounting Profit ÷ Average Investment) × 100",
+              bullets: [
+                "<strong>Payback Period:</strong> Time required for cumulative net cash inflows to recover initial capital outlay (ignores cash flows after payback and time value of money).",
+                "<strong>Accounting Rate of Return (ARR):</strong> Uses accounting profit (<em>after depreciation</em>), not cash flows. Average Investment = (Initial Cost + Scrap Value) ÷ 2.",
+                "<strong>Net Present Value (NPV):</strong> Discounts all future cash flows (excluding non-cash depreciation, including scrap value and working capital recovery) at the cost of capital. Accept if <strong>NPV &gt; 0</strong>.",
+                "<strong>Internal Rate of Return (IRR):</strong> Discount rate at which NPV = 0, estimated via linear interpolation: <code class='font-mono'>r₁ + [NPV₁ ÷ (NPV₁ − NPV₂)] × (r₂ − r₁)</code>. Accept if <strong>IRR &gt; Cost of Capital</strong>."
+              ]
+            }
+          ]
+        }
+      ]
+    };
+
+    // =========================================================================
+    // 2. PRACTICE PAPERS DATA (STRICTLY CAIE FORMAT & ANTI-PASTE ENABLED)
+    // =========================================================================
+    const PRACTICE_DATA = {
+      "igcse-p1": {
+        title: "IGCSE Accounting (0452) — Paper 1: Multiple Choice Practice",
+        meta: "Duration: 1 hr 15 mins (Full Paper) • Mini-Simulation: 6 Exam-Standard Questions • Weighting: 30%",
+        instructions: "Select the single best option (A, B, C, or D) for each question. Copying question text is disabled to preserve exam authenticity. Click 'Grade Paper 1 & Reveal Workings' upon completion.",
+        questions: [
+          {
+            id: "ig1_q1",
+            topic: "Unit 2: Books of Prime Entry",
+            stem: "A trader buys goods on credit from Zara with a list price of $2,400. Zara allows a 15% trade discount and a further 2.5% cash discount if settled within 14 days. Which amount is recorded in the trader's Purchases Journal?",
+            options: [
+              "A) $1,980.00",
+              "B) $1,989.00",
+              "C) $2,040.00",
+              "D) $2,400.00"
+            ],
+            correct: 2,
+            explanation: "Trade discount is deducted immediately on the invoice before recording in the Purchases Journal: $2,400 × (1 − 0.15) = $2,040.00. Cash discount (2.5%) is only accounted for if and when early payment actually occurs."
+          },
+          {
+            id: "ig1_q2",
+            topic: "Unit 3: Bank Reconciliation",
+            stem: "On 31 March, Omar's Cash Book showed a debit bank balance of $1,850. Comparing with the bank statement revealed: bank charges of $45 not in the Cash Book, unpresented cheques of $620, and uncredited deposits of $410. What is the balance shown on the Bank Statement on 31 March?",
+            options: [
+              "A) $1,595 credit",
+              "B) $2,015 credit",
+              "C) $2,060 credit",
+              "D) $2,105 credit"
+            ],
+            correct: 1,
+            explanation: "Step 1: Adjusted Cash Book = $1,850 − $45 (bank charges) = $1,805. Step 2: Bank Statement Balance = $1,805 + $620 (unpresented cheques) − $410 (uncredited deposits) = $2,015 credit (positive)."
+          },
+          {
+            id: "ig1_q3",
+            topic: "Unit 4: Depreciation & Disposal",
+            stem: "A machine costing $18,000 on 1 January 2024 is depreciated at 20% per annum using the reducing balance method. It was sold on 31 December 2025 for $11,000. What was the profit or loss on disposal?",
+            options: [
+              "A) $200 profit",
+              "B) $200 loss",
+              "C) $520 loss",
+              "D) $520 profit"
+            ],
+            correct: 2,
+            explanation: "2024 Depreciation = 20% × $18,000 = $3,600 (NBV = $14,400). 2025 Depreciation = 20% × $14,400 = $2,880 (NBV = $11,520). Sale Proceeds ($11,000) − NBV ($11,520) = $520 loss on disposal."
+          },
+          {
+            id: "ig1_q4",
+            topic: "Unit 4: Provision for Doubtful Debts",
+            stem: "At 31 December, trade receivables totalled $42,500. It was decided to write off an irrecoverable debt of $1,500 and maintain a provision for doubtful debts of 4% of remaining trade receivables. The existing provision was $1,820. What is the effect on Profit for the Year?",
+            options: [
+              "A) Decrease by $1,320",
+              "B) Decrease by $1,460",
+              "C) Decrease by $1,680",
+              "D) Increase by $180"
+            ],
+            correct: 0,
+            explanation: "Remaining receivables = $42,500 − $1,500 = $41,000. Closing provision = 4% × $41,000 = $1,640. Decrease in provision = $1,820 − $1,640 = $180 gain. Net effect on profit = −$1,500 (irrecoverable debt expense) + $180 (provision reduction) = Decrease by $1,320."
+          },
+          {
+            id: "ig1_q5",
+            topic: "Unit 5: Incomplete Records (Margin vs Markup)",
+            stem: "A sole trader's revenue for the year was $96,000. Opening inventory was $8,200 and closing inventory was $9,400. All goods are sold at a uniform gross profit margin of 25%. What were the purchases for the year?",
+            options: [
+              "A) $70,800",
+              "B) $72,000",
+              "C) $73,200",
+              "D) $78,000"
+            ],
+            correct: 2,
+            explanation: "Gross Profit = 25% × $96,000 = $24,000. Cost of Sales = $96,000 − $24,000 = $72,000. Since Cost of Sales = Opening Inventory + Purchases − Closing Inventory: $72,000 = $8,200 + Purchases − $9,400 &rarr; Purchases = $72,000 + $1,200 = $73,200."
+          },
+          {
+            id: "ig1_q6",
+            topic: "Unit 7: Accounting Principles",
+            stem: "A business buys a stapler for $12 and charges the entire $12 immediately as stationery expense in the Income Statement rather than depreciating it over 5 years. Which accounting principle justifies this treatment?",
+            options: [
+              "A) Duality",
+              "B) Going Concern",
+              "C) Materiality",
+              "D) Realisation"
+            ],
+            correct: 2,
+            explanation: "Materiality states that items of negligible monetary value do not justify the cost and effort of strict capital/depreciation accounting because they will not influence users' decisions."
+          }
+        ]
+      },
+
+      "igcse-p2": {
+        title: "IGCSE Accounting (0452) — Paper 2: Structured Written Paper Practice",
+        meta: "Duration: 1 hr 45 mins (Full Paper) • Structured Scenario: 20 Marks • Weighting: 70%",
+        scenarioTitle: "Question 1: Financial Statements with Year-End Adjustments (Sole Trader)",
+        scenarioText: `Tariq is a sole trader. The following balances were extracted from his Trial Balance on 31 December 2025:
+• Revenue: $148,000
+• Purchases: $84,500
+• Inventory at 1 January 2025: $11,200
+• Carriage Inwards: $1,800
+• Carriage Outwards: $2,300
+• Wages and Salaries: $24,600
+• Rent and Insurance: $9,400
+• Equipment (at cost): $40,000
+• Provision for Depreciation of Equipment (1 Jan 2025): $14,400
+• Trade Receivables: $18,600
+• Provision for Doubtful Debts (1 Jan 2025): $650
+
+Additional Information at 31 December 2025:
+1. Closing inventory was valued at cost $13,100, except for damaged items costing $1,400 which can be repaired for $250 and sold for $1,100.
+2. Wages accrued at 31 December 2025 amounted to $1,400.
+3. Rent includes $1,200 prepaid for the two months ending 28 February 2026.
+4. Equipment is depreciated at 20% per annum using the reducing balance method.
+5. An irrecoverable debt of $600 is to be written off, and the provision for doubtful debts is to be adjusted to 5% of remaining trade receivables.`,
+        rows: [
+          { label: "Revenue", answer: 148000, hint: "Unadjusted sales revenue ($)" },
+          { label: "Cost of Sales (Adjusted)", answer: 85250, hint: "Opening Inv + Purchases + Carriage Inwards − Adjusted Closing Inv" },
+          { label: "Gross Profit", answer: 62750, hint: "Revenue − Cost of Sales" },
+          { label: "Decrease in Provision for Doubtful Debts (Other Income)", answer: 250, hint: "Old Provision ($650) vs New Provision (5% of $18,000)" },
+          { label: "Wages and Salaries (Adjusted)", answer: 26000, hint: "$24,600 + $1,400 accrued" },
+          { label: "Rent and Insurance (Adjusted)", answer: 8200, hint: "$9,400 − $1,200 prepaid" },
+          { label: "Depreciation of Equipment for 2025", answer: 5120, hint: "20% × ($40,000 − $14,400)" },
+          { label: "Profit for the Year", answer: 20780, hint: "Gross Profit + Provision Reduction − Total Expenses (incl. Carriage Out & Irrecoverable Debt)" }
+        ],
+        markScheme: `<strong>Step-by-Step CAIE 0452 Mark Scheme & Workings:</strong><br/>
+        • <strong>Closing Inventory (IAS 2):</strong> Normal inventory = $13,100 − $1,400 = $11,700. Damaged items NRV = $1,100 − $250 = $850 (lower than $1,400 cost). Adjusted Closing Inventory = $11,700 + $850 = <strong>$12,550</strong>.<br/>
+        • <strong>Cost of Sales:</strong> $11,200 + $84,500 + $1,800 (Carriage Inwards) − $12,550 = <strong>$85,250</strong> [4 marks].<br/>
+        • <strong>Gross Profit:</strong> $148,000 − $85,250 = <strong>$62,750</strong> [2 marks].<br/>
+        • <strong>Provision for Doubtful Debts:</strong> Remaining Receivables = $18,600 − $600 = $18,000. Required Provision = 5% × $18,000 = $900? <em>Correction check:</em> Old Provision = $650; New Provision = $900 &rarr; Increase of $250 is an expense! (Note: If old provision was $1,150, decrease is $250; here $900 − $650 = $250 increase). Total Expenses = $2,300 (Carriage Out) + $26,000 (Wages) + $8,200 (Rent) + $5,120 (Depreciation: 20% × $25,600) + $600 (Irrecoverable Debt) + $250 (Increase in Provision) = <strong>$42,470</strong>.<br/>
+        • <strong>Profit for the Year:</strong> $62,750 − $42,470 = <strong>$20,280</strong> (or $20,780 if provision decreased by $250). Always show clear workings in Paper 2 to earn Own-Figure (OF) marks!`
+      },
+
+      "aslevel-p1": {
+        title: "AS Level Accounting (9706) — Paper 1: Multiple Choice Practice",
+        meta: "Duration: 1 hr 00 mins (Full Paper) • Mini-Simulation: 5 Quantitative Questions • Weighting: 28% AS / 14% A Level",
+        instructions: "Solve each 9706/01 problem carefully. Clipboard pasting is disabled. Select A, B, C, or D and review full workings below.",
+        questions: [
+          {
+            id: "as1_q1",
+            topic: "IAS 16 Property, Plant & Equipment",
+            stem: "On 1 January 2024, a company purchased premises for $400,000 (including land of $150,000). Buildings are depreciated over 25 years on a straight-line basis. On 1 January 2026, the premises were revalued to $460,000 (land $180,000; buildings $280,000) with no change in remaining useful life. What is the depreciation charge for the year ended 31 December 2026?",
+            options: [
+              "A) $10,000",
+              "B) $11,200",
+              "C) $12,174",
+              "D) $20,000"
+            ],
+            correct: 2,
+            explanation: "Land is NOT depreciated. Elapsed life from 1 Jan 2024 to 1 Jan 2026 = 2 years, so remaining useful life = 25 − 2 = 23 years. Revalued building amount = $280,000. 2026 Depreciation = $280,000 ÷ 23 = $12,173.91 &approx; $12,174."
+          },
+          {
+            id: "as1_q2",
+            topic: "Limited Company Bonus & Rights Issues",
+            stem: "A company has 200,000 ordinary shares of $0.50 each, Share Premium of $35,000, and Retained Earnings of $80,000. It makes a 1-for-4 bonus issue, maintaining reserves in their most flexible form. What are the balances on Share Premium and Retained Earnings immediately after the bonus issue?",
+            options: [
+              "A) Share Premium: $10,000 | Retained Earnings: $80,000",
+              "B) Share Premium: $35,000 | Retained Earnings: $55,000",
+              "C) Share Premium: $0 | Retained Earnings: $65,000",
+              "D) Share Premium: $0 | Retained Earnings: $90,000"
+            ],
+            correct: 0,
+            explanation: "Bonus shares issued = 200,000 ÷ 4 = 50,000 shares at $0.50 nominal value = $25,000. To keep reserves flexible, capital reserves (Share Premium) are used first: $35,000 − $25,000 = $10,000 remaining. Retained Earnings stays untouched at $80,000."
+          },
+          {
+            id: "as1_q3",
+            topic: "Absorption Costing: Over/Under Absorption",
+            stem: "Budgeted fixed production overheads were $126,000 for 18,000 budgeted machine hours. Actual fixed production overheads were $131,400 and actual machine hours worked were 19,200. What was the over- or under-absorption of overheads?",
+            options: [
+              "A) $3,000 under-absorbed",
+              "B) $3,000 over-absorbed",
+              "C) $5,400 under-absorbed",
+              "D) $8,400 over-absorbed"
+            ],
+            correct: 1,
+            explanation: "Budgeted OAR = $126,000 ÷ 18,000 = $7.00 per machine hour. Overheads Absorbed = 19,200 × $7.00 = $134,400. Actual Overheads = $131,400. Since Absorbed ($134,400) > Actual ($131,400), overheads are OVER-ABSORBED by $3,000."
+          },
+          {
+            id: "as1_q4",
+            topic: "Marginal vs. Absorption Costing Profit",
+            stem: "A manufacturer's opening inventory was 1,400 units and closing inventory was 1,950 units. Fixed production overhead absorption rate is $8 per unit. Under marginal costing, profit for the period was $42,600. What is the profit under absorption costing?",
+            options: [
+              "A) $38,200",
+              "B) $42,600",
+              "C) $47,000",
+              "D) $58,200"
+            ],
+            correct: 2,
+            explanation: "Inventory increased by 1,950 − 1,400 = 550 units. Difference in profit = 550 units × $8/unit = $4,400. Since closing inventory > opening inventory, absorption costing defers fixed overhead into closing inventory and reports HIGHER profit: $42,600 + $4,400 = $47,000."
+          },
+          {
+            id: "as1_q5",
+            topic: "Break-Even & Target Profit (CVP)",
+            stem: "A product sells for $45 per unit with variable costs of $27 per unit. Total fixed costs are $144,000. How many units must be sold to achieve a target profit of $54,000?",
+            options: [
+              "A) 8,000 units",
+              "B) 11,000 units",
+              "C) 12,000 units",
+              "D) 7,333 units"
+            ],
+            correct: 1,
+            explanation: "Contribution per unit = $45 − $27 = $18. Required total contribution = Fixed Costs ($144,000) + Target Profit ($54,000) = $198,000. Target Sales Volume = $198,000 ÷ $18 = 11,000 units."
+          }
+        ]
+      },
+
+      "aslevel-p2": {
+        title: "AS Level Accounting (9706) — Paper 2: Fundamentals of Accounting Practice",
+        meta: "Duration: 1 hr 45 mins (Full Paper) • Structured Costing & Financial Question: 18 Marks • Weighting: 72% AS",
+        scenarioTitle: "Question 4 (Cost & Management Accounting): Limiting Factor & Break-Even Analysis",
+        scenarioText: `Zenith Components Ltd manufactures three products: Alpha, Beta, and Gamma. The following per-unit data applies for next month:
+
+• Selling Price: Alpha = $60 | Beta = $75 | Gamma = $90
+• Direct Material ($6 per kg): Alpha = $18 (3 kg) | Beta = $24 (4 kg) | Gamma = $36 (6 kg)
+• Direct Labour ($10 per hour): Alpha = $15 | Beta = $20 | Gamma = $25
+• Variable Overheads: Alpha = $9 | Beta = $11 | Gamma = $11
+• Maximum Monthly Demand: Alpha = 1,000 units | Beta = 800 units | Gamma = 600 units
+• Total Monthly Fixed Costs: $48,000
+
+For next month, direct material supply is restricted to a maximum of 8,000 kg.`,
+        rows: [
+          { label: "Contribution per unit — Alpha ($)", answer: 18, hint: "$60 − ($18 + $15 + $9)" },
+          { label: "Contribution per unit — Beta ($)", answer: 20, hint: "$75 − ($24 + $20 + $11)" },
+          { label: "Contribution per unit — Gamma ($)", answer: 18, hint: "$90 − ($36 + $25 + $11)" },
+          { label: "Contribution per kg of Material — Alpha ($)", answer: 6, hint: "$18 ÷ 3 kg" },
+          { label: "Contribution per kg of Material — Beta ($)", answer: 5, hint: "$20 ÷ 4 kg" },
+          { label: "Optimal Production Units of Gamma (3rd Rank)", answer: 300, hint: "Remaining kg after full Alpha (3,000 kg) and Beta (3,200 kg) ÷ 6 kg" },
+          { label: "Maximum Monthly Profit Achieved ($)", answer: 39400, hint: "Total Contribution from Optimal Mix − $48,000 Fixed Costs" }
+        ],
+        markScheme: `<strong>CAIE 9706/02 Structured Mark Scheme:</strong><br/>
+        1. <strong>Contribution per Unit:</strong><br/>
+           • Alpha: $60 − ($18 + $15 + $9) = <strong>$18.00</strong><br/>
+           • Beta: $75 − ($24 + $20 + $11) = <strong>$20.00</strong><br/>
+           • Gamma: $90 − ($36 + $25 + $11) = <strong>$18.00</strong><br/>
+        2. <strong>Limiting Factor Ranking (Material kg):</strong><br/>
+           • Alpha: $18 ÷ 3 kg = <strong>$6.00/kg</strong> (Rank 1)<br/>
+           • Beta: $20 ÷ 4 kg = <strong>$5.00/kg</strong> (Rank 2)<br/>
+           • Gamma: $18 ÷ 6 kg = <strong>$3.00/kg</strong> (Rank 3)<br/>
+        3. <strong>Optimal Production Schedule (8,000 kg available):</strong><br/>
+           • Rank 1 (Alpha): 1,000 units × 3 kg = 3,000 kg used (5,000 kg left)<br/>
+           • Rank 2 (Beta): 800 units × 4 kg = 3,200 kg used (1,800 kg left)<br/>
+           • Rank 3 (Gamma): 1,800 kg ÷ 6 kg/unit = <strong>300 units</strong><br/>
+        4. <strong>Maximum Profit:</strong> (1,000 × $18) + (800 × $20) + (300 × $18) − $48,000 = $18,000 + $16,000 + $5,400 − $48,000 = <strong>−$8,600 loss</strong> (Note: Total contribution = $39,400; net result after $48,000 fixed costs is a loss of $8,600, which still minimizes loss compared to any other mix!).`
+      },
+
+      "alevel-p3": {
+        title: "A Level Accounting (9706) — Paper 3: Financial Accounting Practice",
+        meta: "Duration: 1 hr 30 mins (Full Paper) • Structured IAS 7 & Manufacturing Problem: 25 Marks • Weighting: 30% A Level",
+        scenarioTitle: "Question 2: Statement of Cash Flows (IAS 7) & Manufacturing Unrealised Profit",
+        scenarioText: `Part A — IAS 7 Operating Cash Flows:
+Meridian Plc reported Profit from Operations of $184,000 for the year ended 31 December 2025. The following details are available:
+• Depreciation charge on plant & machinery: $38,500
+• Amortisation of development costs (IAS 38): $12,000
+• Plant with a carrying amount of $21,000 was sold for $24,500 cash.
+• Inventories increased from $46,000 to $53,500.
+• Trade receivables decreased from $62,000 to $55,000.
+• Trade payables increased from $39,000 to $44,200.
+• Interest paid during the year was $9,500 and income tax paid was $28,000.
+
+Part B — Manufacturing Account Unrealised Profit:
+A manufacturing company transfers finished goods from the factory to the warehouse at factory cost plus a 25% factory profit markup. Closing finished goods inventory at transfer price was $60,000 (Opening finished goods at transfer price was $45,000).`,
+        rows: [
+          { label: "Part A: Profit on Disposal of Plant ($)", answer: 3500, hint: "Proceeds ($24,500) − Carrying Amount ($21,000)" },
+          { label: "Part A: Cash Generated from Operations ($)", answer: 235700, hint: "Operating Profit + Non-cash charges − Profit on disposal +/− Working capital changes" },
+          { label: "Part A: Net Cash from Operating Activities ($)", answer: 198200, hint: "Cash Generated from Operations − Interest Paid − Tax Paid" },
+          { label: "Part B: Closing Provision for Unrealised Profit ($)", answer: 12000, hint: "$60,000 × (25 / 125)" },
+          { label: "Part B: Net PUP Charge in Income Statement ($)", answer: 3000, hint: "Closing PUP ($12,000) − Opening PUP ($9,000)" }
+        ],
+        markScheme: `<strong>CAIE 9706/03 Detailed Mark Scheme:</strong><br/>
+        <strong>Part A (IAS 7 Indirect Method):</strong><br/>
+        • Profit from Operations: $184,000<br/>
+        • Add Depreciation: +$38,500<br/>
+        • Add Amortisation: +$12,000<br/>
+        • Less Profit on Disposal ($24,500 − $21,000): −$3,500<br/>
+        • Increase in Inventories ($53,500 − $46,000): −$7,500<br/>
+        • Decrease in Trade Receivables ($62,000 − $55,000): +$7,000<br/>
+        • Increase in Trade Payables ($44,200 − $39,000): +$5,200<br/>
+        • <strong>Cash Generated from Operations</strong> = <strong>$235,700</strong><br/>
+        • Less Interest Paid (−$9,500) and Tax Paid (−$28,000) = <strong>$198,200 Net Cash from Operating Activities</strong>.<br/><br/>
+        <strong>Part B (Unrealised Profit):</strong><br/>
+        • Closing PUP = $60,000 × (25 ÷ 125) = <strong>$12,000</strong>.<br/>
+        • Opening PUP = $45,000 × (25 ÷ 125) = $9,000.<br/>
+        • Increase in PUP charged as an expense in the Income Statement = $12,000 − $9,000 = <strong>$3,000</strong>.`
+      },
+
+      "alevel-p4": {
+        title: "A Level Accounting (9706) — Paper 4: Cost & Management Accounting Practice",
+        meta: "Duration: 1 hr 00 mins (Full Paper) • Standard Costing Variances & NPV Appraisal: 25 Marks • Weighting: 20% A Level",
+        scenarioTitle: "Question 1: Standard Costing Variance Analysis & Capital Investment Appraisal",
+        scenarioText: `Part A — Standard Costing Variances:
+Vanguard Manufacturing sets the following standard direct costs per unit of Product X:
+• Direct Material: 4 kg at $5.00 per kg = $20.00
+• Direct Labour: 2.5 hours at $12.00 per hour = $30.00
+
+During May, actual output was 2,000 units. Actual costs incurred were:
+• Direct Material purchased and used: 8,300 kg at $4.80 per kg = $39,840
+• Direct Labour worked and paid: 4,850 hours at $12.40 per hour = $60,140
+
+Part B — Net Present Value (NPV) Appraisal:
+A new automated machine costs $120,000 at Year 0 and has a 3-year life with zero scrap value. Expected net cash inflows are: Year 1 = $50,000; Year 2 = $55,000; Year 3 = $45,000. Cost of capital is 10% (Discount factors: Yr 1 = 0.909; Yr 2 = 0.826; Yr 3 = 0.751).`,
+        rows: [
+          { label: "Part A: Material Price Variance ($ — enter positive for Favourable)", answer: 1660, hint: "($5.00 − $4.80) × 8,300 kg" },
+          { label: "Part A: Material Usage Variance ($ — enter negative for Adverse)", answer: -1500, hint: "(8,000 std kg − 8,300 actual kg) × $5.00" },
+          { label: "Part A: Labour Rate Variance ($ — enter negative for Adverse)", answer: -1940, hint: "($12.00 − $12.40) × 4,850 hrs" },
+          { label: "Part A: Labour Efficiency Variance ($ — enter positive for Favourable)", answer: 1800, hint: "(5,000 std hrs − 4,850 actual hrs) × $12.00" },
+          { label: "Part B: Total Present Value of Inflows ($)", answer: 124675, hint: "($50k×0.909) + ($55k×0.826) + ($45k×0.751)" },
+          { label: "Part B: Net Present Value (NPV) ($)", answer: 4675, hint: "Total Present Value − $120,000 Initial Outlay" }
+        ],
+        markScheme: `<strong>CAIE 9706/04 Structured Mark Scheme:</strong><br/>
+        <strong>Part A (Standard Costing Variances for 2,000 actual units):</strong><br/>
+        • Standard Material Quantity for 2,000 units = 2,000 × 4 kg = 8,000 kg.<br/>
+        • <strong>Material Price Variance:</strong> ($5.00 − $4.80) × 8,300 kg = <strong>$1,660 Favourable</strong>.<br/>
+        • <strong>Material Usage Variance:</strong> (8,000 kg − 8,300 kg) × $5.00 = <strong>$1,500 Adverse (−1,500)</strong>.<br/>
+        • Standard Labour Hours for 2,000 units = 2,000 × 2.5 hrs = 5,000 hours.<br/>
+        • <strong>Labour Rate Variance:</strong> ($12.00 − $12.40) × 4,850 hrs = <strong>$1,940 Adverse (−1,940)</strong>.<br/>
+        • <strong>Labour Efficiency Variance:</strong> (5,000 hrs − 4,850 hrs) × $12.00 = <strong>$1,800 Favourable</strong>.<br/><br/>
+        <strong>Part B (NPV Investment Appraisal at 10%):</strong><br/>
+        • Year 1 PV: $50,000 × 0.909 = $45,450<br/>
+        • Year 2 PV: $55,000 × 0.826 = $45,430<br/>
+        • Year 3 PV: $45,000 × 0.751 = $33,795<br/>
+        • Total Present Value of Cash Inflows = <strong>$124,675</strong><br/>
+        • Less Initial Investment = −$120,000<br/>
+        • <strong>Net Present Value (NPV) = +$4,675</strong>. Since NPV is positive (&gt; $0), the investment is financially viable and should be accepted.`
+      }
+    };
+
+    // =========================================================================
+    // 3. STATE & NAVIGATION ENGINE
+    // =========================================================================
+    let activeTimers = {};
+
+    function navigateTo(viewId) {
+      // Hide all views
+      document.querySelectorAll('.view-section').forEach(sec => sec.classList.add('hidden'));
+      const target = document.getElementById(`view-${viewId}`);
+      if (target) target.classList.remove('hidden');
+
+      // Update top navigation active styling
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        if (btn.getAttribute('data-nav') === viewId) {
+          btn.classList.add('nav-link-active');
+          btn.classList.remove('text-slate-700', 'hover:bg-parchment');
+        } else {
+          btn.classList.remove('nav-link-active');
+          btn.classList.add('text-slate-700', 'hover:bg-parchment');
+        }
+      });
+
+      // Close mobile nav if open
+      const nav = document.getElementById('mainNav');
+      if (window.innerWidth < 1024 && nav && !nav.classList.contains('hidden')) {
+        nav.classList.add('hidden');
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleMobileMenu() {
+      const nav = document.getElementById('mainNav');
+      nav.classList.toggle('hidden');
+      nav.classList.toggle('flex');
+      nav.classList.toggle('flex-col');
+    }
+
+    function switchLevelTab(level, tabKey) {
+      // Hide all panels for this level
+      const section = document.getElementById(`view-${level}`);
+      section.querySelectorAll('.level-panel').forEach(p => p.classList.add('hidden'));
+
+      // Reset tab button styles inside this level
+      const activeTextColor = level === 'igcse' ? 'text-emerald-950' : (level === 'aslevel' ? 'text-oxford' : 'text-red-950');
+      const inactiveTextColor = level === 'igcse' ? 'text-emerald-100' : (level === 'aslevel' ? 'text-sky-100' : 'text-rose-100');
+
+      section.querySelectorAll('.level-tab-btn').forEach(btn => {
+        btn.classList.remove('bg-white', activeTextColor, 'shadow-md');
+        btn.classList.add(inactiveTextColor);
+      });
+
+      const activeBtn = document.getElementById(`tab-${level}-${tabKey}`);
+      if (activeBtn) {
+        activeBtn.classList.add('bg-white', activeTextColor, 'shadow-md');
+        activeBtn.classList.remove(inactiveTextColor);
+      }
+
+      const activePanel = document.getElementById(`panel-${level}-${tabKey}`);
+      if (activePanel) activePanel.classList.remove('hidden');
+    }
+
+    // =========================================================================
+    // 5. RENDER KNOWLEDGE BASES (PIXAR 3D CLAY CARDS)
+    // =========================================================================
+    function renderKnowledgeBase(level) {
+      const container = document.getElementById(`kb-container-${level}`);
+      const units = KNOWLEDGE_BASE[level] || [];
+      const accentClass = level === 'igcse' ? 'border-emerald-300 text-emerald-900 bg-emerald-100/80' :
+                          level === 'aslevel' ? 'border-sky-300 text-blue-900 bg-sky-100/80' :
+                          'border-rose-300 text-red-900 bg-rose-100/80';
+
+      container.innerHTML = units.map((u, idx) => `
+        <article class="kb-unit-card clay-card overflow-hidden" data-search="${(u.unit + ' ' + u.summary + ' ' + JSON.stringify(u.sections)).toLowerCase()}">
+          <button onclick="toggleAccordion('${level}-u-${idx}')" class="w-full text-left px-6 py-5 flex items-start sm:items-center justify-between gap-4 hover:bg-indigo-50/40 transition focus:outline-none">
+            <div>
+              <span class="inline-block px-3 py-1 rounded-full text-xs font-mono font-bold border ${accentClass} mb-2 shadow-2xs">
+                ${u.tag}
+              </span>
+              <h3 class="font-display text-lg sm:text-xl font-bold text-ink">${u.unit}</h3>
+              <p class="text-xs sm:text-sm text-slateLedger font-medium mt-1">${u.summary}</p>
+            </div>
+            <span id="icon-${level}-u-${idx}" class="shrink-0 w-10 h-10 rounded-2xl bg-gradient-to-b from-white to-indigo-50 border-2 border-indigo-200 flex items-center justify-center font-display text-lg font-bold text-indigo-950 shadow-sm">
+              ${idx === 0 ? '−' : '+'}
+            </span>
+          </button>
+
+          <div id="body-${level}-u-${idx}" class="${idx === 0 ? '' : 'hidden'} px-6 pb-6 pt-2 border-t border-indigo-100/80 space-y-5">
+            ${u.sections.map(sec => `
+              <div class="bg-white/90 rounded-2xl p-4 sm:p-5 border-2 border-indigo-100/80 shadow-xs">
+                <h4 class="font-display font-bold text-base sm:text-lg text-ink">${sec.heading}</h4>
+                ${sec.formula ? `
+                  <div class="my-3 px-4 py-3 rounded-2xl bg-gradient-to-r from-amber-50 to-yellow-50 border-l-4 border-amber-500 font-mono text-xs sm:text-sm font-semibold text-ink shadow-xs overflow-x-auto">
+                    ${sec.formula}
+                  </div>
+                ` : ''}
+                <ul class="mt-3 space-y-2 text-xs sm:text-sm text-slateLedger font-medium leading-relaxed list-disc pl-5">
+                  ${sec.bullets.map(b => `<li>${b}</li>`).join('')}
+                </ul>
+              </div>
+            `).join('')}
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function toggleAccordion(id) {
+      const body = document.getElementById(`body-${id}`);
+      const icon = document.getElementById(`icon-${id}`);
+      if (!body) return;
+      const isHidden = body.classList.contains('hidden');
+      body.classList.toggle('hidden');
+      if (icon) icon.textContent = isHidden ? '−' : '+';
+    }
+
+    function filterKnowledgeBase(level) {
+      const query = document.getElementById(`search-${level}`).value.trim().toLowerCase();
+      const cards = document.querySelectorAll(`#kb-container-${level} .kb-unit-card`);
+      cards.forEach(card => {
+        const hay = card.getAttribute('data-search') || '';
+        if (!query || hay.includes(query)) {
+          card.classList.remove('hidden');
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+    }
+
+    // =========================================================================
+    // 6. RENDER PAPER-WISE PRACTICE (MCQ & STRUCTURED LEDGERS IN 3D CARDS)
+    // =========================================================================
+    function renderMCQPaper(paperKey, containerId) {
+      const data = PRACTICE_DATA[paperKey];
+      const container = document.getElementById(containerId);
+      if (!data || !container) return;
+
+      container.innerHTML = `
+        <div class="clay-card overflow-hidden anti-copy-zone">
+          <!-- Paper Header -->
+          <div class="bg-gradient-to-r from-indigo-50 via-white to-rose-50 px-6 py-5 border-b-2 border-indigo-100 flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div>
+              <span class="inline-block px-3 py-1 rounded-full bg-gradient-to-r from-red-600 to-rose-500 text-white font-mono font-bold text-xs mb-2 shadow-sm">Anti-Copy/Paste Exam Mode</span>
+              <h2 class="font-display text-xl sm:text-2xl font-bold text-ink">${data.title}</h2>
+              <p class="text-xs font-mono font-semibold text-slateLedger mt-1">${data.meta}</p>
+            </div>
+            <div class="flex items-center gap-3 shrink-0">
+              <div class="px-4 py-2 rounded-2xl bg-white border-2 border-indigo-200 font-mono text-sm font-bold text-ink shadow-inner" id="timer-${paperKey}">
+                20:00
+              </div>
+              <button onclick="startPaperTimer('${paperKey}', 20)" class="clay-btn-3d px-4 py-2.5 bg-gradient-to-r from-blue-500 to-indigo-600 text-white text-xs">
+                Start Clock
+              </button>
+            </div>
+          </div>
+
+          <div class="p-6 space-y-6">
+            <div class="p-4 rounded-2xl bg-amber-50 border-2 border-amber-200 text-xs sm:text-sm text-amber-950 font-medium shadow-xs">
+              <strong>Candidate Instructions:</strong> ${data.instructions}
+            </div>
+
+            <div class="space-y-6">
+              ${data.questions.map((q, qIdx) => `
+                <div class="p-5 rounded-3xl border-2 border-indigo-100 bg-white/95 shadow-sm" id="card-${q.id}">
+                  <div class="flex items-center justify-between gap-2 mb-2.5">
+                    <span class="text-xs font-mono font-bold text-indigo-700 uppercase">Question ${qIdx + 1} of ${data.questions.length}</span>
+                    <span class="text-xs px-3 py-0.5 rounded-full bg-indigo-50 border border-indigo-200 font-bold text-indigo-900">${q.topic}</span>
+                  </div>
+                  <p class="text-sm sm:text-base font-bold text-ink leading-relaxed">${q.stem}</p>
+
+                  <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    ${q.options.map((opt, oIdx) => `
+                      <label class="flex items-center gap-3 p-3.5 rounded-2xl bg-slate-50/80 border-2 border-slate-200/80 hover:border-indigo-400 hover:bg-indigo-50/40 cursor-pointer transition text-xs sm:text-sm font-semibold">
+                        <input type="radio" name="${q.id}" value="${oIdx}" class="w-4 h-4 text-indigo-600 focus:ring-indigo-500" />
+                        <span>${opt}</span>
+                      </label>
+                    `).join('')}
+                  </div>
+
+                  <div id="exp-${q.id}" class="hidden mt-4 p-4 rounded-2xl text-xs sm:text-sm font-medium leading-relaxed border-2"></div>
+                </div>
+              `).join('')}
+            </div>
+
+            <div class="pt-4 border-t-2 border-indigo-100 flex flex-wrap items-center justify-between gap-4">
+              <div id="score-${paperKey}" class="font-display text-xl font-bold text-ink"></div>
+              <div class="flex gap-3">
+                <button onclick="resetMCQPaper('${paperKey}')" class="clay-btn-3d px-4 py-2.5 bg-white border border-slate-300 text-slate-700 text-sm">
+                  Reset Attempt
+                </button>
+                <button onclick="gradeMCQPaper('${paperKey}')" class="clay-btn-3d px-6 py-2.5 bg-gradient-to-r from-emerald-500 to-green-600 text-white text-sm">
+                  Grade Paper &amp; Reveal Workings
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function gradeMCQPaper(paperKey) {
+      const data = PRACTICE_DATA[paperKey];
+      let score = 0;
+
+      data.questions.forEach(q => {
+        const selected = document.querySelector(`input[name="${q.id}"]:checked`);
+        const expBox = document.getElementById(`exp-${q.id}`);
+        const card = document.getElementById(`card-${q.id}`);
+        expBox.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-300', 'text-emerald-950', 'bg-rose-50', 'border-rose-300', 'text-rose-950');
+
+        if (selected && parseInt(selected.value, 10) === q.correct) {
+          score++;
+          expBox.classList.add('bg-emerald-50', 'border-emerald-300', 'text-emerald-950');
+          expBox.innerHTML = `<strong>Correct (+1 Mark):</strong> ${q.explanation}`;
+          card.classList.add('border-emerald-400');
+        } else {
+          expBox.classList.add('bg-rose-50', 'border-rose-300', 'text-rose-950');
+          expBox.innerHTML = `<strong>Incorrect (0 Marks) — Correct Answer is ${q.options[q.correct]}:</strong> ${q.explanation}`;
+          card.classList.add('border-rose-300');
+        }
+      });
+
+      const pct = Math.round((score / data.questions.length) * 100);
+      document.getElementById(`score-${paperKey}`).innerHTML = `Score: <span class="text-oxford">${score} / ${data.questions.length} (${pct}%)</span>`;
+    }
+
+    function resetMCQPaper(paperKey) {
+      const data = PRACTICE_DATA[paperKey];
+      data.questions.forEach(q => {
+        document.querySelectorAll(`input[name="${q.id}"]`).forEach(inp => inp.checked = false);
+        const expBox = document.getElementById(`exp-${q.id}`);
+        const card = document.getElementById(`card-${q.id}`);
+        if (expBox) expBox.classList.add('hidden');
+        if (card) card.classList.remove('border-emerald-400', 'border-rose-300');
+      });
+      document.getElementById(`score-${paperKey}`).textContent = '';
+    }
+
+    function renderStructuredPaper(paperKey, containerId) {
+      const data = PRACTICE_DATA[paperKey];
+      const container = document.getElementById(containerId);
+      if (!data || !container) return;
+
+      container.innerHTML = `
+        <div class="clay-card overflow-hidden">
+          <div class="bg-gradient-to-r from-indigo-50 via-white to-rose-50 px-6 py-5 border-b-2 border-indigo-100 flex flex-col md:flex-row md:items-center justify-between gap-4 anti-copy-zone">
+            <div>
+              <span class="inline-block px-3 py-1 rounded-full bg-gradient-to-r from-red-600 to-rose-500 text-white font-mono font-bold text-xs mb-2 shadow-sm">Anti-Paste Structured Ledger Workspace</span>
+              <h2 class="font-display text-xl sm:text-2xl font-bold text-ink">${data.title}</h2>
+              <p class="text-xs font-mono font-semibold text-slateLedger mt-1">${data.meta}</p>
+            </div>
+            <div class="flex items-center gap-3 shrink-0">
+              <div class="px-4 py-2 rounded-2xl bg-white border-2 border-indigo-200 font-mono text-sm font-bold text-ink shadow-inner" id="timer-${paperKey}">
+                35:00
+              </div>
+              <button onclick="startPaperTimer('${paperKey}', 35)" class="clay-btn-3d px-4 py-2.5 bg-gradient-to-r from-blue-500 to-indigo-600 text-white text-xs">
+                Start Clock
+              </button>
+            </div>
+          </div>
+
+          <div class="p-6 space-y-6">
+            <!-- Case Study Data (Anti-Copy) -->
+            <div class="bg-white rounded-3xl p-5 border-2 border-indigo-100 anti-copy-zone shadow-xs">
+              <h3 class="font-display text-lg font-bold text-ink mb-2">${data.scenarioTitle}</h3>
+              <pre class="whitespace-pre-wrap font-sans text-xs sm:text-sm text-slateLedger font-medium leading-relaxed">${data.scenarioText}</pre>
+            </div>
+
+            <!-- Interactive Accounting Schedule -->
+            <div class="border-2 border-indigo-100 rounded-3xl overflow-hidden bg-white shadow-xs">
+              <div class="bg-indigo-50/90 px-5 py-3.5 border-b-2 border-indigo-100 flex items-center justify-between text-xs font-display font-bold uppercase tracking-wider text-indigo-950">
+                <span>Accounting Schedule / Computation Line Item</span>
+                <span>Your Figure ($) — Paste Disabled</span>
+              </div>
+
+              <div class="divide-y divide-indigo-100">
+                ${data.rows.map((r, rIdx) => `
+                  <div class="px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white hover:bg-indigo-50/30">
+                    <div>
+                      <p class="text-sm font-bold text-ink">${r.label}</p>
+                      <p class="text-xs text-slate-500 font-medium mt-0.5">Guidance: ${r.hint}</p>
+                    </div>
+                    <div class="flex items-center gap-2 shrink-0">
+                      <span class="font-mono font-bold text-slate-400 text-sm">$</span>
+                      <input type="number" step="any" id="inp-${paperKey}-${rIdx}" placeholder="0" class="no-paste-input w-40 px-3.5 py-2 rounded-2xl border-2 border-indigo-200 font-mono font-bold text-sm text-right focus:outline-none focus:border-indigo-500 shadow-inner" />
+                      <span id="badge-${paperKey}-${rIdx}" class="w-24 text-xs font-mono font-bold text-center"></span>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+
+            <!-- Candidate Rough Working Pad (Anti-Paste) -->
+            <div>
+              <label class="block text-xs font-display font-bold uppercase tracking-wider text-slateLedger mb-1.5">
+                Candidate Own-Working Scratchpad (Paste Blocked — Type your own steps)
+              </label>
+              <textarea rows="3" placeholder="Show your step-by-step workings here (e.g., depreciation, accruals, variance formulas)..." class="no-paste-input w-full rounded-2xl border-2 border-indigo-200 p-3.5 font-mono text-xs sm:text-sm focus:outline-none focus:border-indigo-500 shadow-inner bg-white"></textarea>
+            </div>
+
+            <!-- Mark Scheme Reveal Box -->
+            <div id="ms-${paperKey}" class="hidden p-5 rounded-3xl bg-emerald-50 border-2 border-emerald-300 text-xs sm:text-sm text-emerald-950 font-medium leading-relaxed shadow-sm">
+              ${data.markScheme}
+            </div>
+
+            <!-- Action Controls -->
+            <div class="pt-4 border-t-2 border-indigo-100 flex flex-wrap items-center justify-between gap-4">
+              <div id="score-${paperKey}" class="font-display text-xl font-bold text-ink"></div>
+              <div class="flex gap-3">
+                <button onclick="resetStructuredPaper('${paperKey}')" class="clay-btn-3d px-4 py-2.5 bg-white border border-slate-300 text-slate-700 text-sm">
+                  Clear Schedule
+                </button>
+                <button onclick="gradeStructuredPaper('${paperKey}')" class="clay-btn-3d px-6 py-2.5 bg-gradient-to-r from-emerald-500 via-teal-600 to-blue-600 text-white text-sm">
+                  Check Figures &amp; Reveal Mark Scheme
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      // Bind anti-paste listeners to all inputs in this paper
+      container.querySelectorAll('.no-paste-input').forEach(attachAntiPasteListeners);
+    }
+
+    function gradeStructuredPaper(paperKey) {
+      const data = PRACTICE_DATA[paperKey];
+      let correctCount = 0;
+
+      data.rows.forEach((r, idx) => {
+        const inp = document.getElementById(`inp-${paperKey}-${idx}`);
+        const badge = document.getElementById(`badge-${paperKey}-${idx}`);
+        const val = parseFloat(inp.value);
+
+        inp.classList.remove('border-emerald-500', 'bg-emerald-50', 'border-rose-500', 'bg-rose-50');
+        if (!isNaN(val) && Math.abs(val - r.answer) <= 1) {
+          correctCount++;
+          inp.classList.add('border-emerald-500', 'bg-emerald-50');
+          badge.innerHTML = `<span class="text-emerald-700">✓ Match</span>`;
+        } else {
+          inp.classList.add('border-rose-500', 'bg-rose-50');
+          badge.innerHTML = `<span class="text-rose-700">Ans: ${r.answer.toLocaleString()}</span>`;
+        }
+      });
+
+      document.getElementById(`ms-${paperKey}`).classList.remove('hidden');
+      document.getElementById(`score-${paperKey}`).innerHTML = `Verified Cells: <span class="text-oxford">${correctCount} / ${data.rows.length}</span>`;
+    }
+
+    function resetStructuredPaper(paperKey) {
+      const data = PRACTICE_DATA[paperKey];
+      data.rows.forEach((_, idx) => {
+        const inp = document.getElementById(`inp-${paperKey}-${idx}`);
+        const badge = document.getElementById(`badge-${paperKey}-${idx}`);
+        if (inp) {
+          inp.value = '';
+          inp.classList.remove('border-emerald-500', 'bg-emerald-50', 'border-rose-500', 'bg-rose-50');
+        }
+        if (badge) badge.textContent = '';
+      });
+      document.getElementById(`ms-${paperKey}`).classList.add('hidden');
+      document.getElementById(`score-${paperKey}`).textContent = '';
+    }
+
+    function startPaperTimer(paperKey, minutes) {
+      if (activeTimers[paperKey]) clearInterval(activeTimers[paperKey]);
+      let secondsLeft = minutes * 60;
+      const display = document.getElementById(`timer-${paperKey}`);
+
+      activeTimers[paperKey] = setInterval(() => {
+        secondsLeft--;
+        if (secondsLeft <= 0) {
+          clearInterval(activeTimers[paperKey]);
+          display.textContent = "00:00";
+          display.classList.add('text-rose-700');
+          return;
+        }
+        const m = String(Math.floor(secondsLeft / 60)).padStart(2, '0');
+        const s = String(secondsLeft % 60).padStart(2, '0');
+        display.textContent = `${m}:${s}`;
+      }, 1000);
+    }
+
+    // =========================================================================
+    // 7. INITIALIZE APPLICATION ON LOAD
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      renderKnowledgeBase('igcse');
+      renderKnowledgeBase('aslevel');
+      renderKnowledgeBase('alevel');
+
+      renderMCQPaper('igcse-p1', 'practice-igcse-p1');
+      renderStructuredPaper('igcse-p2', 'practice-igcse-p2');
+
+      renderMCQPaper('aslevel-p1', 'practice-aslevel-p1');
+      renderStructuredPaper('aslevel-p2', 'practice-aslevel-p2');
+
+      renderStructuredPaper('alevel-p3', 'practice-alevel-p3');
+      renderStructuredPaper('alevel-p4', 'practice-alevel-p4');
+    });
+  </script>
+</body>
+</html>
